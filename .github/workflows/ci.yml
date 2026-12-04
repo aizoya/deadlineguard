@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    # Host checks only. The QNX OS 8.0 build and the on-target cases need
+    # QNX SDP 8.0 and run with scripts/qemu_run.sh on a licensed host.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard unit tests (gcc)
+        run: make test
+      - name: Guard unit tests (gcc, address and undefined-behaviour sanitizers)
+        run: make clean test CC=gcc CFLAGS="-std=c11 -O1 -g -Wall -Wextra -Werror -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -fno-omit-frame-pointer"
+      - name: Guard unit tests (clang)
+        run: make clean test CC=clang
+      - name: Type-check QNX sources against documented 8.0 signatures
+        run: make check-qnx
+      - name: Shell syntax
+        run: sh -n scripts/run_cases.sh && sh -n scripts/qemu_run.sh
