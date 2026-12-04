@@ -36,7 +36,7 @@ echo "== wait for target ssh"
 i=0
 until $SSH true 2>/dev/null; do
   i=$((i+1))
-  [ "$i" -ge 90 ] && { echo "target never answered ssh at $IP" >&2; exit 1; }
+  [ "$i" -ge "${SSH_WAIT:-300}" ] && { echo "target never answered ssh at $IP after ${SSH_WAIT:-300}s (raise SSH_WAIT if QEMU runs without KVM)" >&2; exit 1; }
   sleep 1
 done
 

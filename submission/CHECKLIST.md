@@ -2,7 +2,7 @@
 
 | Item | Rule | Status |
 |---|---|---|
-| Runs on QNX OS 8.0 | required | not yet run on target: needs a Linux host with QNX SDP 8.0 |
+| Runs on QNX OS 8.0 | required | not yet run; myQNX account and free license already exist (Nov 2026); needs a Linux host with QNX SDP 8.0 |
 | Public repo with open-source license | required | code ready, Apache-2.0; public repo not yet created |
 | Repo names QNX version, target, toolchain | required | done in README |
 | Video under 3 min on YouTube, showing it running | required | script ready (submission/VIDEO_SCRIPT.md); not recorded |
