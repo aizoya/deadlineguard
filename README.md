@@ -80,7 +80,7 @@ The on-target evidence (logs with monotonic timestamps, `pidin` snapshots of the
 
 ## Status
 
-- Host unit tests (gcc, clang, gcc with ASan and UBSan) and the QNX type check pass locally; the CI workflow runs the same checks.
+- Host unit tests (gcc, clang, gcc with ASan and UBSan) and the QNX type check pass locally and in GitHub Actions CI.
 - An independent review compared the kernel calls with the QNX 8.0 C Library Reference; its fixes are in.
 - **The on-target QEMU run has not been recorded yet.** `results/` will hold the first real QNX OS 8.0 run; until then every QNX behaviour above is what the QNX 8.0 documentation specifies, not something this repository has observed.
 

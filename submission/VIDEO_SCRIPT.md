@@ -1,6 +1,6 @@
 # Demo video script (target 2:40, hard limit under 3:00)
 
-Voiced narration, quiet background music well under the voice, 1080p screen capture of the QNX target in QEMU. Thumbnail: dark cockpit panel, the range number in green on the left and "RANGE UNAVAILABLE" in red on the right, title "DeadlineGuard on QNX OS 8.0".
+Voiced narration, quiet background music well under the voice, 1080p screen capture of the QNX target in QEMU. Thumbnail: `submission/thumbnail.png` (1280x720, AIZOYA logo and brand navy/blue/gold, green range vs red "UNAVAILABLE").
 
 | Time | Screen | Narration |
 |---|---|---|
