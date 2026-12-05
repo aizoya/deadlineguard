@@ -36,7 +36,7 @@ DeadlineGuard gives those teams a small, reusable piece for that job on QNX 8.0:
 | Kernel deadline before every request | `src/dg_cockpit.c`: requester thread, `TimerTimeout()` then `MsgSend()` |
 | Display that never waits on messaging | `src/dg_cockpit.c`: `display()` thread at `SCHED_FIFO` 20 |
 | Service with fault injection, unblock pulses, `MsgInfo()` check | `src/dg_range_srv.c` |
-| Seven cases on the target with PASS/FAIL and `pidin` snapshots | `scripts/run_cases.sh`, output in `results/summary.md` |
+| Seven cases on the target with PASS/FAIL and `pidin` snapshots | `scripts/run_cases.sh`, output in `results/summary.md` [after the on-target run] |
 | Host unit tests mirroring every case | `tests/test_guard.c` (`make test`) |
 | Step-by-step codelab | `docs/CODELAB.md` |
 
