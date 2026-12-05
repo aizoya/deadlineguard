@@ -69,5 +69,14 @@ video from the same run, and gets the final review.
 
 ## If the VM can't do it
 
-Fallback is a small AWS Ubuntu machine (few dollars, stopped after the run).
-That only starts with Franklyn's yes on the cost.
+Every route still needs QNX SDP 8.0 for `qcc`, installed with the myQNX
+sign-in. Each fallback starts only with Franklyn's yes on the cost.
+
+| Fallback | What it takes | Cost (checked Dec 5, 2026) |
+|---|---|---|
+| Small AWS Ubuntu x86_64 machine, SDP installed there, QEMU without KVM | his myQNX sign-in in the install; stopped after the run | a few dollars of EC2 time |
+| QNX OS 8.0 AMI on AWS Marketplace (Arm, c7g/c8g) as the target, built with `QARCH=gcc_ntoaarch64le` | Marketplace subscription and terms (his); SDP on any Linux host to cross-build | about $0.43 to $0.45 an hour for the QNX software, plus EC2 |
+| Raspberry Pi 5 with the QNX 8.0 Quick Start image | a Pi 5 and an SD card; the rules accept it as a target | hardware only |
+
+The x86_64 QEMU run in this guide stays the default: it is free and the
+README's instructions are written for it.
