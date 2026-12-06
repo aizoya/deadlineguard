@@ -22,6 +22,24 @@ DeadlineGuard is a pattern and a working reference on QNX OS 8.0. A range servic
 
 With `_NTO_CHF_UNBLOCK`, which careful servers use, a client timeout does not free a REPLY-blocked client. Many designs quietly assume it does. Our case T4 shows the display flipping to "Range unavailable" while the requester is still blocked in the kernel. [Observed on target: fill in from results/summary.md.]
 
+## Who needs this
+
+QNX already runs in more than 275 million vehicles ([QNX, Dec 2025](https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/qnx-embedded-technology-now-powering-more-than-275-million-vehicles-on-1117036)), and the instrument cluster and digital cockpit are where its software meets the driver. Every value there (range, state of charge, speed, a driver-assist warning) comes from a service that can stall, crash or restart. The teams who build those cockpits, at carmakers and their software suppliers, already have to show that a frozen or replayed value is caught: functional-safety work under ISO 26262 and end-to-end protection schemes both treat a stale signal as a fault to detect, not a number to keep showing.
+
+DeadlineGuard gives those teams a small, reusable piece for that job on QNX 8.0: a pure-C freshness guard (`src/dg_guard.c`, about 120 lines, host-tested) plus a reference client that shows how to keep it on time with QNX's own kernel tools. The same three rules apply to any driver-facing value, not only range.
+
+## Where to look (files, functions, output)
+
+| What | Where |
+|---|---|
+| Freshness rules, no OS calls | `src/dg_guard.c`: `dg_guard_on_reply()`, `dg_guard_tick()` |
+| Kernel deadline before every request | `src/dg_cockpit.c`: requester thread, `TimerTimeout()` then `MsgSend()` |
+| Display that never waits on messaging | `src/dg_cockpit.c`: `display()` thread at `SCHED_FIFO` 20 |
+| Service with fault injection, unblock pulses, `MsgInfo()` check | `src/dg_range_srv.c` |
+| Seven cases on the target with PASS/FAIL and `pidin` snapshots | `scripts/run_cases.sh`, output in `results/summary.md` [after the on-target run] |
+| Host unit tests mirroring every case | `tests/test_guard.c` (`make test`) |
+| Step-by-step codelab | `docs/CODELAB.md` |
+
 ## Challenges
 
 `TimerTimeout()` is one-shot and cleared by any intervening kernel call, so its placement matters. Receive IDs are reused, so the server checks `MsgInfo()` for `_NTO_MI_UNBLOCK_REQ` before failing a request on an unblock pulse. Output is printed after releasing the lock, so a slow terminal cannot delay the safety flip.
