@@ -26,3 +26,6 @@ Keep execution on the existing entry branch or a scoped evidence branch; Frankly
 
 ### 7:34 a.m. PT preflight update
 Grace successfully ran `ls` in the guest. Both `~/qnx` and `~/qnx800` exist. No top-level `~/deadlineguard` was listed; a checkout could exist elsewhere. This verifies directories only, not `qnxsdp-env.sh`, usable `qcc`, QEMU, or a target result. Check those next. Do not reinstall QNX just because the software center is open.
+
+### 7:44 a.m. PT | Guest preflight returned
+Franklyn ran the exact read-only command in Ubuntu. `~/qnx800/qnxsdp-env.sh` exists and is executable. `command -v git qemu-system-x86_64 make` returned no paths; `~/deadlineguard` did not appear at the tested path. Do not reinstall QNX. Franklyn is handling sudo for Ubuntu packages. Grace will verify the loaded `qcc` toolchain, package paths and exact private checkout next. SDK usability and QNX target execution are unverified.
