@@ -1,0 +1,25 @@
+# DeadlineGuard: QNX execution and review handoff
+
+**Dec. 15, 2026, 7:33 a.m. Pacific | Grace owns execution and evidence review | Claudia coordinates on the existing QNX entry | Franklyn owns credentials, terms, publishing, and final submit.**
+
+**Decision: HOLD submission.** The [official cutoff](https://qnx.devpost.com/rules) is 11:00 a.m. PT. Target a 10:00 a.m. internal go/no-go so the public demo and entry can be verified before cutoff. This entry is an Automotive & Mobility demo on real QNX OS 8.0 in QEMU; host/stub runs do not prove it.
+
+## What Grace did and verified
+
+- Read the existing README, Makefile, [Ubuntu runbook](RUN_ON_UBUNTU_VM.md), and [runner](../scripts/qemu_run.sh). The GitHub entry baseline is `2c38468745d4d18d41d7f515770948ffa694621d` on `claude/qnx-entry`. At that exact head there is no `results/summary.md`. The README reports host unit tests and stub type checks; Grace has not independently rerun those in this session.
+- Found the existing UTM VM, selected it, started it, and verified Ubuntu reached the AIZOYA sign-in screen. Franklyn signed in. The actual Welcome screen reports **Ubuntu 26.04.1 LTS** despite the UTM label “Ubuntu 24.04 - QNX Development”; the VM configuration reports x86_64 and 8 GB RAM. Verify the guest version and available disk in terminal, and do not assume 26.04 is on the supported list for the installer.
+- Opened Terminal inside Ubuntu. Remote keystrokes were corrupted before the diagnostic completed; there is **no** verified result yet for SDK, QEMU, KVM, checkout, or free guest disk. The myQNX website redirects anonymous visitors to sign-in; Franklyn says GitHub and QNX are open, not proof of SDK installation or guest GitHub authorization.
+- No native QNX build, VM target run, purchase, publication, license acceptance, repository visibility change, or submission by Grace. No source code changed in this handoff.
+
+## Next work and ownership
+
+1. **Grace:** Start with the existing Ubuntu session and run a read-only preflight. Verify `lsb_release -ds`, `uname -m`, `df -h .`, `command -v qemu-system-x86_64 git gh make`, `test -r ~/qnx800/qnxsdp-env.sh`, and whether `~/deadlineguard` exists. If found, check `git status --short --branch`, commit and existing results from that checkout; do not switch a dirty checkout, duplicate a VM or start two tests.
+2. **Franklyn only if gated:** Sign in inside Ubuntu and accept QNX terms personally if required. If the SDK is absent, use the official Linux Software Center/SDP 8.0 route in the [runbook](RUN_ON_UBUNTU_VM.md), or use an already authorized compatible host if the installer genuinely rejects this guest. No system upgrade, paid instance, public release or access changes without his say-so. Do not expose passwords, tokens, QNX bundles/images, SSH keys or login screenshots.
+3. **Grace:** Before invoking the existing runner, inspect any existing `results/` because the script replaces it. Preserve existing evidence; don't delete it. Use a dedicated disposable test key path and the isolated QEMU target. Capture the exact command, branch commit, SDK and target OS/architecture, exit status and the runner’s dated summary/logs. No real vehicle, production system or personal data.
+4. **Claudia:** Review the same exact commit and actual target artifacts. On the evidence branch or PR, leave PASS/FAIL/BLOCKED with citations to the relevant logs for live baseline, stale-to-unavailable under fault, fresh recovery after restart, blocked-requester aging, and replay rejection. Read `results/host.txt`, `results/summary.md`, and the cited target logs rather than relying on the runner’s outer exit alone: the remote test piped to tee does not preserve that exit status. Do not run a second QEMU instance against the same evidence folder. If blocked, report the first concrete error and proposed next step in GitHub.
+5. **Grace:** Cross-check Claudia’s verdict, target `uname`, `qcc` build, T0–T6p table, fault/recovery timestamps and exact commit. Separate elapsed timing measured on this VM from a production safety guarantee. Preserve raw evidence privately; review logs for private identifiers/paths before any public release.
+6. **Franklyn:** Only if proof clears and you approve release, verify the public open-source repo and public YouTube demo under three minutes in a signed-out browser, then certify and submit in Devpost yourself and retain receipt. If target proof fails or is missing at the internal gate, recommend no submit; record the blocker without substituting a host-only demo.
+
+## Handoff protocol
+
+Keep execution on the existing entry branch or a scoped evidence branch; Franklyn merges. One writer for the live test and one reviewer. Each update should give time in PT, exact commit, evidence path, status, owner and decision needed. The status and evidence should live in GitHub so Franklyn does not have to relay progress. Neither a prepared entry nor a GitHub draft is a submission.
