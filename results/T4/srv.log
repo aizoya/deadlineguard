@@ -1,0 +1,79 @@
+41466476461 srv start pid=1970198 chid=1 unblock=1 pre_recv_ms=0 post_recv_ms=2000 stall_every=100000 stall_after=10 exit_after_recv=0 replay_stale=0
+42507541865 srv recv seq=1 n=1
+42507965917 srv reply seq=1 range_x10=3875 sample_ns=42505218332
+42613399352 srv recv seq=2 n=2
+42613693095 srv reply seq=2 range_x10=3876 sample_ns=42610666394
+42718960990 srv recv seq=3 n=3
+42719594824 srv reply seq=3 range_x10=3870 sample_ns=42716441269
+42827793441 srv recv seq=4 n=4
+42828246131 srv reply seq=4 range_x10=3871 sample_ns=42824169401
+42935845281 srv recv seq=5 n=5
+42936460588 srv reply seq=5 range_x10=3872 sample_ns=42931890674
+43042910048 srv recv seq=6 n=6
+43043224743 srv reply seq=6 range_x10=3873 sample_ns=43040320895
+43148524069 srv recv seq=7 n=7
+43148806741 srv reply seq=7 range_x10=3874 sample_ns=43145958609
+43256698810 srv recv seq=8 n=8
+43257167149 srv reply seq=8 range_x10=3875 sample_ns=43253745004
+43361874217 srv recv seq=9 n=9
+43362597651 srv reply seq=9 range_x10=3876 sample_ns=43359595683
+43467760934 srv recv seq=10 n=10
+43468256048 srv reply seq=10 range_x10=3869 sample_ns=43465844469
+43572834541 srv recv seq=11 n=11
+43573160177 srv stall post_recv 2000 ms (client REPLY-blocked)
+45576916754 srv reply seq=11 range_x10=3870 sample_ns=43570485498
+45578430820 srv pulse unblock rcvid=4614500772489592833 already answered
+45682442843 srv recv seq=12 n=12
+45682837671 srv reply seq=12 range_x10=3869 sample_ns=45680450105
+45790215920 srv recv seq=13 n=13
+45790696029 srv reply seq=13 range_x10=3870 sample_ns=45786920857
+45896762813 srv recv seq=14 n=14
+45897043975 srv reply seq=14 range_x10=3871 sample_ns=45893857578
+46007187546 srv recv seq=15 n=15
+46007567574 srv reply seq=15 range_x10=3873 sample_ns=46003283871
+46113953745 srv recv seq=16 n=16
+46114659296 srv reply seq=16 range_x10=3874 sample_ns=46110941754
+46225223438 srv recv seq=17 n=17
+46225598100 srv reply seq=17 range_x10=3868 sample_ns=46219806779
+46330116986 srv recv seq=18 n=18
+46330421861 srv reply seq=18 range_x10=3869 sample_ns=46328649566
+46437262429 srv recv seq=19 n=19
+46437682291 srv reply seq=19 range_x10=3870 sample_ns=46432934170
+46541479639 srv recv seq=20 n=20
+46542184801 srv reply seq=20 range_x10=3871 sample_ns=46539793954
+46650993969 srv recv seq=21 n=21
+46651897040 srv reply seq=21 range_x10=3872 sample_ns=46645703136
+46757853832 srv recv seq=22 n=22
+46758269805 srv reply seq=22 range_x10=3873 sample_ns=46754332029
+46866862617 srv recv seq=23 n=23
+46867238608 srv reply seq=23 range_x10=3874 sample_ns=46862852436
+46973830415 srv recv seq=24 n=24
+46974250150 srv reply seq=24 range_x10=3868 sample_ns=46970577387
+47082234151 srv recv seq=25 n=25
+47082735721 srv reply seq=25 range_x10=3869 sample_ns=47078122436
+47190008710 srv recv seq=26 n=26
+47190494797 srv reply seq=26 range_x10=3870 sample_ns=47186902877
+47297666896 srv recv seq=27 n=27
+47298103813 srv reply seq=27 range_x10=3871 sample_ns=47293996895
+47405754412 srv recv seq=28 n=28
+47406263475 srv reply seq=28 range_x10=3873 sample_ns=47402275360
+47513596915 srv recv seq=29 n=29
+47514014717 srv reply seq=29 range_x10=3873 sample_ns=47508749118
+47621076426 srv recv seq=30 n=30
+47621524827 srv reply seq=30 range_x10=3867 sample_ns=47617603492
+47731184991 srv recv seq=31 n=31
+47732424463 srv reply seq=31 range_x10=3868 sample_ns=47726396932
+47841347590 srv recv seq=32 n=32
+47841773237 srv reply seq=32 range_x10=3869 sample_ns=47836583273
+47950013295 srv recv seq=33 n=33
+47950733308 srv reply seq=33 range_x10=3870 sample_ns=47944067695
+48058202307 srv recv seq=34 n=34
+48058587169 srv reply seq=34 range_x10=3871 sample_ns=48055615343
+48166612813 srv recv seq=35 n=35
+48167007052 srv reply seq=35 range_x10=3872 sample_ns=48161258349
+48273603056 srv recv seq=36 n=36
+48274007889 srv reply seq=36 range_x10=3873 sample_ns=48269461321
+48381904134 srv recv seq=37 n=37
+48383072575 srv reply seq=37 range_x10=3867 sample_ns=48377647243
+48489445953 srv recv seq=38 n=38
+48489936213 srv reply seq=38 range_x10=3868 sample_ns=48487180638

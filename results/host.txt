@@ -1,0 +1,6 @@
+host: Linux aizoya-Standard-PC-Q35-ICH9-2009 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+qcc: cc: targets available in /home/aizoya/qnx800/host/linux/x86_64/etc/qcc: 	12.2.0,gcc_ntox86_64_cxx 	12.2.0,gcc_ntox86_64_gpp 
+qemu: QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+QNX_TARGET: /home/aizoya/qnx800/target/qnx
+git: e3ca25e8d648f27c4f8a818e3abd04ce59ae93c2
+target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64

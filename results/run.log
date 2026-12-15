@@ -1,0 +1,35 @@
+== T0
+T0  PASS  range shown
+T0  PASS  no send failures
+T0  PASS  no loss in 4 s
+== T1
+T1  PASS  MsgSend unblocked by kernel timeout (ETIMEDOUT)
+T1  PASS  display flipped to Range unavailable
+T1  PASS  range restored after the stall
+T1  PASS  pidin saw a SEND-blocked thread
+== T2
+T2  PASS  MsgSend unblocked by kernel timeout (ETIMEDOUT) while REPLY-blocked
+T2  PASS  display flipped to Range unavailable
+T3  PASS  late MsgReply refused by kernel (ESRCH)
+T3  PASS  range restored later by a fresh reading
+== T4
+T4  PASS  display flipped while requester still blocked in kernel
+T4  PASS  requester saw no early ETIMEDOUT
+T4  PASS  server got the unblock pulse
+T4  PASS  pidin saw a REPLY-blocked thread
+== T5
+T5  PASS  MsgSend failed with ESRCH when the service died
+T5  PASS  stale coid result recorded (EBADF expected)
+T5  PASS  display flipped, cause service_gone
+T6  PASS  reconnected to the restarted service (2nd connect)
+T6  PASS  range restored from a fresh reading
+== T6n
+T6n  PASS  replayed reading rejected
+T6n  PASS  range never restored from stale data
+== T6p
+T6p  PASS  replayed reading rejected as pre-outage
+T6p  PASS  not rejected for age
+T6p  PASS  range never restored from stale data
+
+Summary written to results/summary.md
+Failures: 0

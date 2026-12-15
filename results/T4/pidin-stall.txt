@@ -1,0 +1,70 @@
+--- Tue Dec 15 17:06:03 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r REPLY          1970198                     
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r NANOSLEEP                                  
+--- Tue Dec 15 17:06:03 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r REPLY          1970198                     
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r NANOSLEEP                                  
+--- Tue Dec 15 17:06:03 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r REPLY          1970198                     
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r NANOSLEEP                                  
+--- Tue Dec 15 17:06:03 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r REPLY          1970198                     
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r NANOSLEEP                                  
+--- Tue Dec 15 17:06:03 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r REPLY          1970198                     
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r NANOSLEEP                                  
+--- Tue Dec 15 17:06:04 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r NANOSLEEP                                  
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r RECEIVE        1                           
+--- Tue Dec 15 17:06:04 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r NANOSLEEP                                  
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r RECEIVE        1                           
+--- Tue Dec 15 17:06:04 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r REPLY          1970198                     
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r RECEIVE        1                           
+--- Tue Dec 15 17:06:04 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r NANOSLEEP                                  
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r RECEIVE        1                           
+--- Tue Dec 15 17:06:05 UTC 2026
+     pid tid name                         prio STATE          Blocked                     
+ 1982487   1 ./dg_cockpit                  10r NANOSLEEP                                  
+ 1982487   2 ./dg_cockpit                  20f NANOSLEEP                                  
+ 1982487   3 ./dg_cockpit                  10r NANOSLEEP                                  
+     pid tid name                         prio STATE          Blocked                     
+ 1970198   1 ./dg_range_srv                10r RECEIVE        1                           
