@@ -1,7 +1,7 @@
 # QNX Global Hackathon 2026: submission checklist
 
 **Deadline: Tuesday Dec 15, 2026, 2:00 PM ET = 11:00 AM PT** (Devpost lists EST only).
-Our own cutoff: submitted by **Mon Dec 14, 6:00 PM PT**, so a broken link or upload can still be fixed.
+Our own cutoff: submitted by **Tue Dec 15, 10:40 AM PT**, so a broken link or upload can still be fixed before the official 11:00 AM PT close.
 
 Rules below were read on <https://qnx.devpost.com/> and <https://qnx.devpost.com/rules> on Dec 5, 2026. Track: **Automotive & Mobility**.
 
@@ -15,8 +15,8 @@ Rules below were read on <https://qnx.devpost.com/> and <https://qnx.devpost.com
 | Public repo with all source, assets, build and run instructions | GitHub, GitLab or Bitbucket | code ready in private `aizoya/deadlineguard`; made public only on Franklyn's yes |
 | Open-source license detectable in the repo's About section | required | Apache-2.0 `LICENSE` at the root (GitHub detects it once public) |
 | Instructions name QNX version, target and toolchain | required | done in README (QNX OS 8.0, x86_64 QEMU via `mkqnximage`, `qcc -Vgcc_ntox86_64`) |
-| Demo video under 3 minutes, public on YouTube | judges need not watch past 3:00; no third-party trademarks or copyrighted music without permission | script ready (`submission/VIDEO_SCRIPT.md`); recorded from the on-target run |
-| Text description, incl. how it uses QNX with relevant files, functions, output | required | draft ready (`submission/WRITEUP.md`); on-target numbers filled in after the run |
+| Demo video under 3 minutes, public on YouTube | judges need not watch past 3:00; no third-party trademarks or copyrighted music without permission | final 2:01 video built from the Dec 15 on-target results; **pending** until the public YouTube link is verified |
+| Text description, incl. how it uses QNX with relevant files, functions, output | required | done (`submission/WRITEUP.md`), with the Dec 15 on-target numbers |
 | Codelab URL in its own form field | needed for the Best Codelab / Tutorial bonus ($3,500) | done (`docs/CODELAB.md`); URL works once the repo is public |
 
 ## How it is judged (equally weighted, after a pass/fail viability check)
@@ -51,7 +51,7 @@ If the Ubuntu VM can't run QEMU: the fallbacks in `docs/RUN_ON_UBUNTU_VM.md`, ea
 |---|---|
 | Host unit tests (gcc, clang, ASan/UBSan) and QNX type check, local and CI | pass |
 | Independent code review | done Dec 4; fixes applied |
-| On-target evidence in `results/` | waits on the target run |
+| On-target evidence in `results/` | done Dec 15: 25/25 pass, QNX 8.0.0 x86_64, commit e3ca25e |
 | Final external review before submit | after the target run |
 | Never change the repo or video after submitting | rule |
 | Repo stays public and free to use until judging ends (Jan 29, 2027, 5 PM ET) | rule |
@@ -59,7 +59,7 @@ If the Ubuntu VM can't run QEMU: the fallbacks in `docs/RUN_ON_UBUNTU_VM.md`, ea
 ## Steps once a QNX host exists
 
 ```sh
-git clone -b claude/qnx-entry https://github.com/aizoya/deadlineguard && cd deadlineguard   # work branch until main is set on Dec 13
+git clone -b claude/qnx-entry https://github.com/aizoya/deadlineguard && cd deadlineguard   # default branch; includes the tested fix once PR 3 is merged
 source ~/qnx800/qnxsdp-env.sh
 ./scripts/qemu_run.sh
 git add results && git commit -m "On-target results, QNX OS 8.0 x86_64 QEMU" && git push

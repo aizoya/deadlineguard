@@ -83,7 +83,7 @@ The on-target evidence (logs with monotonic timestamps, `pidin` snapshots of the
 - Host unit tests (gcc, clang, gcc with ASan and UBSan) and the QNX type check pass locally and in GitHub Actions CI.
 - An independent review compared the kernel calls with the QNX 8.0 C Library Reference; its fixes are in.
 - **On target: all 25 checks pass on QNX OS 8.0** (x86_64 QEMU image from `mkqnximage`, run Dec 15, 2026 at commit `e3ca25e`). The raw evidence is in [`results/`](results/): [`summary.md`](results/summary.md), per-case `cockpit.log` and `srv.log`, `pidin` snapshots and [`host.txt`](results/host.txt).
-- Measured time from the last good sample to "Range unavailable": 309.5 ms after a SEND stall (T1), 314.0 ms after a REPLY stall (T2), 318.0 ms while the requester was still REPLY-blocked in the kernel (T4), all inside the 320 ms bound; 115.2 ms when the service died (T5).
+- Measured time from the last good sample to "Range unavailable": 309.5 ms after a SEND stall (T1), 314.0 ms after a REPLY stall (T2), 318.0 ms while the requester was still REPLY-blocked in the kernel (T4), all inside the configured 300 ms age limit plus one 20 ms display tick (observed in these runs, not a production timing guarantee); 115.2 ms when the service died (T5).
 - One note on the table: for T2's "display flipped" row, the summary quotes the first matching line, which is the start-up flip. The flip caused by the stall is line 17 of `results/T2/cockpit.log` (`cause=timeout detect_ms_after_sample=314.0`).
 
 ## Limits

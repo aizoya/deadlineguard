@@ -44,7 +44,7 @@ DeadlineGuard gives those teams a small, reusable piece for that job on QNX 8.0:
 
 ## Accomplishments
 
-All 25 checks in the seven cases pass on QNX OS 8.0 in QEMU (x86_64). Detection times measured on target: 309.5 ms (SEND stall), 314.0 ms (REPLY stall), 318.0 ms (requester still blocked in the kernel), all inside the 320 ms bound, and 115.2 ms when the service died. After a restart the cockpit reconnected and restored the range only from a fresh reading; replayed old readings were rejected as too old or as pre-outage.
+All 25 checks in the seven cases pass on QNX OS 8.0 in QEMU (x86_64). Detection times measured on target: 309.5 ms (SEND stall), 314.0 ms (REPLY stall), 318.0 ms (requester still blocked in the kernel), all inside the configured 300 ms age limit plus one 20 ms tick, and 115.2 ms when the service died. After a restart the cockpit reconnected and restored the range only from a fresh reading; replayed old readings were rejected as too old or as pre-outage.
 
 ## What we learned
 
