@@ -11,7 +11,7 @@ Rules below were read on <https://qnx.devpost.com/> and <https://qnx.devpost.com
 
 | Item | Rule (Devpost) | Status |
 |---|---|---|
-| Runs on QNX 8.0 | "must show that the project genuinely builds for or runs on QNX 8.0"; QEMU or Raspberry Pi 5, no hardware required | **not yet run**; myQNX account and free license exist since Nov 2026; needs QNX SDP 8.0 on a Linux host |
+| Runs on QNX 8.0 | "must show that the project genuinely builds for or runs on QNX 8.0"; QEMU or Raspberry Pi 5, no hardware required | **done Dec 15**: 25/25 checks pass on QNX OS 8.0 in QEMU x86_64, evidence in `results/` |
 | Public repo with all source, assets, build and run instructions | GitHub, GitLab or Bitbucket | code ready in private `aizoya/deadlineguard`; made public only on Franklyn's yes |
 | Open-source license detectable in the repo's About section | required | Apache-2.0 `LICENSE` at the root (GitHub detects it once public) |
 | Instructions name QNX version, target and toolchain | required | done in README (QNX OS 8.0, x86_64 QEMU via `mkqnximage`, `qcc -Vgcc_ntox86_64`) |
@@ -23,10 +23,10 @@ Rules below were read on <https://qnx.devpost.com/> and <https://qnx.devpost.com
 
 | Criterion (Devpost wording) | Where DeadlineGuard answers it |
 |---|---|
-| Technological Implementation: "how effectively does it use QNX 8.0?" | raw channels, `TimerTimeout()` on SEND and REPLY, `_NTO_CHF_UNBLOCK` pulses, `MsgInfo()`, `SCHED_FIFO` display thread; `pidin` evidence of blocked states after the target run |
+| Technological Implementation: "how effectively does it use QNX 8.0?" | raw channels, `TimerTimeout()` on SEND and REPLY, `_NTO_CHF_UNBLOCK` pulses, `MsgInfo()`, `SCHED_FIFO` display thread; `pidin` evidence of SEND- and REPLY-blocked states in `results/` |
 | Design: "a complete, coherent product experience, not just a technical proof of concept" | the cockpit panel (`--tui`), seven scripted cases with a PASS/FAIL table, a codelab a new QNX developer can follow |
 | Potential Impact: "solving a real problem in a market QNX serves" | WRITEUP "Who needs this": instrument clusters and cockpit software, where QNX is widely deployed |
-| Innovation & AI Creativity: "a creative, non-obvious use of QNX" | T4 (designed; shown once the target run records it): the display stays honest while the client is still blocked in the kernel under `_NTO_CHF_UNBLOCK`. Open question: the criterion also names AI, and the entry has no AI angle yet |
+| Innovation & AI Creativity: "a creative, non-obvious use of QNX" | T4 (recorded on target: flip at 318.0 ms with `requester_blocked=1`, `pidin` REPLY state): the display stays honest while the client is still blocked in the kernel under `_NTO_CHF_UNBLOCK`. Open question: the criterion also names AI, and the entry has no AI angle yet |
 
 Bonus prizes we aim at as well: **Best Codelab / Tutorial** ($3,500) and **Best use of QNX-specific Technologies** ($3,500).
 
