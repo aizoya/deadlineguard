@@ -38,3 +38,6 @@ The terminal photo confirms GitHub CLI authentication completed with HTTPS; grap
 
 ### 8:03 a.m. PT | QNX image built; boot stopped at brctl
 Franklyn’s terminal photo shows `mkqnximage` building an x86_64 QEMU disk from `~/qnx800/target/qnx`, then returning `Cannot find brctl.` No guest SSH, test table or recovery evidence yet. Grace identified Ubuntu `bridge-utils` and gave a retry using a separate scratch image directory and key, with a stop if `results` exists. Earlier image output stays intact. Franklyn handles sudo.
+
+### 8:05 a.m. PT | Runner halted at QEMU network discovery
+Terminal shows missing `ifconfig` and `arp`, `dnsmasq: unknown interface br0`, blank target IP and SSH wait. No KVM, so emulation will be slower if networking proceeds. `mkqnximage` reported configuring the bridge helper and allowing br0/virbr0 inside Ubuntu. Grace asked Franklyn to interrupt the empty-IP wait, install Ubuntu `net-tools`, and check `pgrep -af '[q]emu-system-x86_64'` before one isolated retry. Do not launch a duplicate instance or make broad network/security changes. No target tests have run yet.
