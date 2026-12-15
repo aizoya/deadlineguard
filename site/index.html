@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeadlineGuard by AIZOYA · Honest cockpit values on QNX OS 8.0</title>
+<meta name="description" content="DeadlineGuard makes a cockpit value say “unavailable” within a fixed deadline when the software behind it stalls, crashes or restarts. Built and proven on QNX OS 8.0. QNX Global Hackathon 2026, Automotive & Mobility.">
+<meta property="og:title" content="DeadlineGuard by AIZOYA">
+<meta property="og:description" content="A dashboard value that knows when it can no longer be trusted. 25 of 25 checks pass on QNX OS 8.0.">
+<meta property="og:image" content="https://deadlineguard.aizoya.com/assets/share.jpg">
+<meta name="twitter:image" content="https://deadlineguard.aizoya.com/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/aizoya-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#050d22; --navy-900:#0a1733; --navy-800:#0f2147; --navy-700:#16305f; --navy-600:#223f78;
+  --gold:#d4a24c; --gold-2:#f0c674; --gold-soft:rgba(212,162,76,.14);
+  --ink:#eef2fb; --ink-2:#b7c2da; --ink-3:#8593b3; --line:rgba(183,194,218,.14);
+  --ok:#3ddc97; --bad:#ff6b6b; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--navy-950);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(5,13,34,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:.2px}
+.brand img{width:34px;height:34px;border-radius:50%}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:1.6px;text-transform:uppercase}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500}
+.links a:hover{color:var(--ink)}
+.links a.btn-gold,.links a.btn-gold:hover{color:#0a1733}
+.video.hero-video{margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1a1203;box-shadow:0 10px 30px rgba(212,162,76,.25)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn-sm{padding:9px 16px;font-size:14px}
+@media(max-width:860px){.links a:not(.btn){display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:90px 0 70px}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto;height:700px;background:radial-gradient(600px 300px at 70% 30%,rgba(212,162,76,.16),transparent 70%),radial-gradient(700px 400px at 20% 10%,rgba(34,63,120,.55),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;flex-wrap:wrap;justify-content:center;text-align:center;column-gap:10px;row-gap:2px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(212,162,76,.3);padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.05;letter-spacing:-1.6px;font-weight:800;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--ink-2);max-width:560px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.meta{margin-top:26px;display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-3)}
+.meta b{color:var(--ink-2);font-weight:600}
+/* cluster mock */
+.cluster{background:linear-gradient(160deg,#0d1c3d,#060f26);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.sim{font-size:12px;font-weight:600;color:var(--gold-2);background:var(--gold-soft);border:1px solid rgba(212,162,76,.3);border-radius:10px;padding:8px 12px;margin-bottom:16px}
+.cluster-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);letter-spacing:1px;text-transform:uppercase}
+.gauge{margin:26px 0 18px;height:150px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .25s,border-color .25s;border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.06)}
+.gauge .v{font-size:56px;font-weight:800;letter-spacing:-1px}
+.gauge .u{font-size:14px;color:var(--ink-2)}
+.gauge.down{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
+.gauge.down .v{font-size:30px;color:var(--bad)}
+.events{font-size:12.5px;color:var(--ink-3);min-height:84px;border-top:1px dashed var(--line);padding-top:14px}
+.events div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.events .k{color:var(--gold-2)}
+.legend{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pill{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.pill.on{border-color:var(--gold);color:var(--gold-2)}
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-1px;font-weight:800;margin:12px 0 16px;max-width:820px}
+.sub{font-size:18px;color:var(--ink-2);max-width:760px}
+.grid{display:grid;gap:20px;margin-top:44px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:960px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(22,48,95,.35),rgba(10,23,51,.35));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:8px;letter-spacing:-.2px}
+.card p{color:var(--ink-2);font-size:15.5px}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-2);font-weight:700;margin-bottom:16px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.tag.live{background:rgba(61,220,151,.12);color:var(--ok);border:1px solid rgba(61,220,151,.3)}
+.tag.plan{background:var(--gold-soft);color:var(--gold-2);border:1px solid rgba(212,162,76,.3)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:-30px;position:relative}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--navy-900);padding:26px 24px}
+.stat .n{font-size:34px;font-weight:800;letter-spacing:-.8px;color:var(--gold-2)}
+.stat .l{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+/* video */
+.video{margin-top:40px;position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.video .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.video .play{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold));display:grid;place-items:center;box-shadow:0 20px 50px rgba(212,162,76,.4)}
+.video .play:after{content:"";border-left:24px solid #1a1203;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+/* table */
+.tbl{margin-top:40px;border:1px solid var(--line);border-radius:var(--radius);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:720px}
+th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);background:rgba(255,255,255,.02);font-weight:600}
+td{color:var(--ink-2)} td b{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.pass{color:var(--ok);font-weight:700;font-size:13px}
+.note{font-size:13.5px;color:var(--ink-3);margin-top:14px;max-width:860px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:14px;margin-top:28px}
+.rule{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.rule:before{counter-increment:r;content:counter(r);flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-2);font-weight:700;font-size:14px}
+.rule p{color:var(--ink-2)} .rule b{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:44px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.code{background:#040a1a;border:1px solid var(--line);border-radius:16px;padding:22px;font-size:13px;line-height:1.75;color:#cdd6ea;overflow:auto}
+.code .c{color:#6b7a9c} .code .k{color:var(--gold-2)} .code .f{color:#8fb8ff}
+/* pitch */
+.pitch{background:radial-gradient(800px 400px at 85% 0%,rgba(212,162,76,.12),transparent 60%),linear-gradient(180deg,var(--navy-900),var(--navy-950))}
+blockquote{margin-top:36px;font-size:clamp(19px,2.2vw,24px);line-height:1.55;font-weight:500;color:var(--ink);border-left:3px solid var(--gold);padding:6px 0 6px 26px;max-width:900px}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.who span{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:var(--ink-2)}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+@media(max-width:860px){.road{grid-template-columns:1fr}}
+.list{list-style:none;margin-top:10px}
+.list li{padding:8px 0 8px 22px;position:relative;color:var(--ink-2);font-size:15px}
+.list li b{color:var(--ink)}
+.list li:before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.road .card ul{list-style:none;margin-top:10px}
+.road .card li{padding:7px 0 7px 22px;position:relative;color:var(--ink-2);font-size:15px}
+.road .card li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* final */
+.final{text-align:center}
+.final h2{margin:12px auto 16px}
+.final .sub{margin:0 auto}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--ink-3);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:640px){.eyebrow{display:flex;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;font-size:11.5px;letter-spacing:1px;padding:8px 16px;line-height:1.5}.eyebrow .sep{display:none}.eyebrow>span{display:block;width:100%}}
+.btn-gold,.btn-gold:hover,a.btn-gold:visited{color:#0a1733}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/aizoya-logo.png" alt="AIZOYA logo"><span>DeadlineGuard<small>by AIZOYA</small></span></a>
+    <div class="links">
+      <a href="#judges">For judges</a>
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#product">Product</a>
+      <a class="btn btn-gold btn-sm" href="investors.html">Investors</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span>QNX Global Hackathon 2026</span><span class="sep">·</span><span>Automotive &amp; Mobility</span></span>
+      <h1>A dashboard value that knows when it can <em>no longer be trusted.</em></h1>
+      <p class="lead">When the software behind a cockpit value stalls, crashes or restarts, most dashboards keep showing the last number. DeadlineGuard shows <b>“Range unavailable”</b> within a fixed deadline instead, and brings the value back only from a fresh reading. Built and proven on QNX OS 8.0.</p>
+      <div class="video hero-video" id="video" data-youtube-id="Kbe3jSMk3E4">
+      <img class="poster" src="assets/poster.png" alt="DeadlineGuard demo video poster">
+      <div class="soon"><div class="play"></div><div style="font-weight:600">Demo video</div><div style="color:var(--ink-2);font-size:14px">Watch on the AIZOYA YouTube channel</div></div>
+    </div>
+      <div class="cta">
+        <a class="btn btn-gold" href="#judges">For the judges</a>
+      </div>
+      <div class="meta"><span><b>QNX OS 8.0</b> · QNX SDP 8.0</span><span><b>25 / 25</b> on-target checks pass</span><span><b>Apache-2.0</b> open source</span></div>
+    </div>
+    <div class="cluster" aria-label="Simulated preview of the cockpit panel">
+      <div class="sim">Simulated preview, not the recorded run. Timings shown are taken from the on-target results on this page.</div>
+      <div class="cluster-top"><span>EV range · cockpit</span><span id="clk" class="mono">SIMULATION</span></div>
+      <div class="gauge" id="gauge"><div class="v mono" id="gv">387 km</div><div class="u" id="gu">fresh reading · age 16 ms</div></div>
+      <div class="events mono" id="ev"></div>
+      <div class="legend"><span class="pill" id="p0">Live</span><span class="pill" id="p1">Service stalls</span><span class="pill" id="p2">Flip ≤ 320 ms</span><span class="pill" id="p3">Fresh restore</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="n">25 / 25</div><div class="l">checks pass on QNX OS 8.0 (x86_64, QEMU)</div></div>
+    <div class="stat"><div class="n">309.5 ms</div><div class="l">to “unavailable” after a SEND stall</div></div>
+    <div class="stat"><div class="n">318.0 ms</div><div class="l">while the requester was still blocked in the kernel</div></div>
+    <div class="stat"><div class="n">115.2 ms</div><div class="l">when the service died mid-request</div></div>
+  </div>
+</div>
+
+
+
+<section id="judges">
+  <div class="wrap">
+    <div class="kicker">For the judges</div>
+    <h2>Where DeadlineGuard answers each judging criterion</h2>
+    <p class="sub">QNX Global Hackathon 2026, Automotive &amp; Mobility track. Every claim below points to code or recorded evidence in the public repository.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Technological Implementation</h3><p>Raw QNX channels, <span class="mono">TimerTimeout()</span> on SEND and REPLY before every <span class="mono">MsgSend()</span>, <span class="mono">_NTO_CHF_UNBLOCK</span> pulses with a <span class="mono">MsgInfo()</span> check, and a <span class="mono">SCHED_FIFO</span> display thread. <span class="mono">pidin</span> snapshots show the SEND- and REPLY-blocked states on target.</p></div>
+      <div class="card"><h3>Design</h3><p>A full-screen cockpit panel (<span class="mono">dg_cockpit --tui</span>), seven scripted fault cases with a PASS/FAIL table, and a step-by-step codelab a new QNX developer can follow.</p></div>
+      <div class="card"><h3>Potential Impact</h3><p>Instrument clusters and digital cockpits, where QNX is widely deployed and where a frozen or replayed value is a fault safety teams must detect. <b>Why QNX:</b> the guarantee depends on kernel-enforced message timeouts and a priority-scheduled display thread, which a real-time microkernel provides; services run as separate processes, so when the range service dies the cockpit keeps running, shows "unavailable" (T5) and reconnects when the service restarts (T6).</p></div>
+      <div class="card"><h3>Innovation &amp; AI Creativity</h3><p>Case T4: the display stays honest while the requester is still blocked in the kernel under <span class="mono">_NTO_CHF_UNBLOCK</span> (flip at 318.0 ms with <span class="mono">requester_blocked=1</span>), a case many designs quietly assume away.</p></div>
+    </div>
+    <div class="cta"><a class="btn btn-ghost" href="https://github.com/aizoya/deadlineguard/blob/HEAD/results/summary.md" target="_blank" rel="noopener">On-target evidence</a></div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">The problem</div>
+    <h2>A frozen number looks exactly like a correct one.</h2>
+    <p class="sub">A driver plans the next charging stop around the range on the dashboard. Every value in a modern cockpit, including range, state of charge, speed and driver-assist warnings, comes from a software service that can hang, crash or restart. Functional-safety thinking says a value you cannot vouch for should not be shown at all.</p>
+    <div class="grid g3">
+      <div class="card"><div class="num">1</div><h3>The service hangs</h3><p>The request never gets an answer. A naive display keeps the last value on screen with no sign anything is wrong.</p></div>
+      <div class="card"><div class="num">2</div><h3>The answer comes too late</h3><p>A reply that arrives after the deadline still carries a number, and that number is already out of date.</p></div>
+      <div class="card"><div class="num">3</div><h3>A restart replays old data</h3><p>A restarted service can hand back a cached pre-outage reading that looks perfectly normal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">How it works on QNX</div>
+    <h2>Built on QNX message passing and kernel timeouts.</h2>
+    <p class="sub">Two QNX processes talk over a raw channel. The cockpit puts a kernel deadline on every request, and a separate high-priority display thread decides what the driver sees, so the screen never waits on messaging.</p>
+    <div class="split">
+      <div>
+        <div class="rules">
+          <div class="rule"><p><b>Show a value only while it is fresh.</b> The reading must be younger than the age limit (300 ms by default).</p></div>
+          <div class="rule"><p><b>Accept only the answer to the question asked.</b> A reply must echo the sequence number of the outstanding request.</p></div>
+          <div class="rule"><p><b>After a loss, restore only from a new reading.</b> A restarted service cannot bring back a pre-outage number.</p></div>
+        </div>
+        <p class="note">These rules live in one small, OS-free C file (<span class="mono">src/dg_guard.c</span>, about 120 lines), unit-tested on the host with gcc, clang and sanitizers in CI.</p>
+      </div>
+<pre class="code mono"><span class="c">// requester thread (dg_cockpit)</span>
+<span class="f">TimerTimeout</span>(CLOCK_MONOTONIC,
+  <span class="k">_NTO_TIMEOUT_SEND</span> | <span class="k">_NTO_TIMEOUT_REPLY</span>,
+  NULL, &amp;deadline, NULL);
+rc = <span class="f">MsgSend</span>(coid, &amp;req, sizeof req,
+             &amp;rep, sizeof rep);
+<span class="c">// ETIMEDOUT -&gt; stall, ESRCH -&gt; service gone,</span>
+<span class="c">// then ConnectAttach() to the restarted service</span>
+
+<span class="c">// display thread, SCHED_FIFO priority 20</span>
+<span class="c">// ages the last accepted reading every 20 ms</span>
+<span class="f">dg_guard_tick</span>(&amp;guard, now);   <span class="c">// flips on its own</span></pre>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Kernel deadline on every request</h3><p><span class="mono">TimerTimeout()</span> armed right before each <span class="mono">MsgSend()</span>, so a stalled service is caught in both SEND- and REPLY-blocked states.</p></div>
+      <div class="card"><h3>A display that never waits</h3><p>The display thread runs at <span class="mono">SCHED_FIFO</span> 20 and flips by age, even while the requester is still blocked in the kernel.</p></div>
+      <div class="card"><h3>Safe with careful servers</h3><p>With <span class="mono">_NTO_CHF_UNBLOCK</span>, a client timeout does not free the client. DeadlineGuard's display does not need it to, and case T4 proves it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="kicker">Proven on target</div>
+    <h2>Seven fault cases, 25 checks, all passing on QNX OS 8.0.</h2>
+    <p class="sub">Run Dec 15, 2026 on the x86_64 QEMU image from <span class="mono">mkqnximage</span>. Every line of evidence (monotonic-timestamped logs and <span class="mono">pidin</span> snapshots of the blocked threads) is in the repository.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Case</th><th>Fault injected</th><th>What QNX 8.0 did</th><th>What the driver saw</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td><b>T0</b></td><td>None</td><td>Replies well under the deadline</td><td>Live range, no loss in 4 s</td><td class="pass">PASS</td></tr>
+          <tr><td><b>T1</b></td><td>Service stalls before receiving</td><td><span class="mono">MsgSend()</span> fails ETIMEDOUT while SEND-blocked</td><td>“Range unavailable” 309.5 ms after the last good sample, then recovery</td><td class="pass">PASS</td></tr>
+          <tr><td><b>T2 / T3</b></td><td>Service stalls between receive and reply, then replies late</td><td>ETIMEDOUT while REPLY-blocked; the late <span class="mono">MsgReply()</span> fails ESRCH</td><td>Flip at 314.0 ms; the late reading never reaches the screen</td><td class="pass">PASS</td></tr>
+          <tr><td><b>T4</b></td><td>As T2, channel uses <span class="mono">_NTO_CHF_UNBLOCK</span></td><td>Timeout becomes an unblock pulse; client stays REPLY-blocked</td><td>Flip at 318.0 ms <b>while still blocked in the kernel</b>; the late reply is rejected as too old</td><td class="pass">PASS</td></tr>
+          <tr><td><b>T5</b></td><td>Service exits mid-request</td><td><span class="mono">MsgSend()</span> fails ESRCH</td><td>“Range unavailable” at 115.2 ms</td><td class="pass">PASS</td></tr>
+          <tr><td><b>T6</b></td><td>Controlled restart</td><td><span class="mono">ConnectAttach()</span> to the new channel</td><td>Range returns from a fresh reading</td><td class="pass">PASS</td></tr>
+          <tr><td><b>T6n / T6p</b></td><td>Restart that replays a cached reading</td><td>Replies arrive normally</td><td>Rejected as too old, or as taken before the outage</td><td class="pass">PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Timings were observed in these runs inside the configured 300 ms age limit plus one 20 ms display tick. They are measurements, not a production timing guarantee. Full evidence: <a href="https://github.com/aizoya/deadlineguard/blob/HEAD/results/summary.md" target="_blank" rel="noopener">results/summary.md</a>.</p>
+  </div>
+</section>
+
+<section id="product">
+  <div class="wrap">
+    <div class="kicker">What it becomes</div>
+    <h2>From hackathon proof to a product automotive teams can buy.</h2>
+    <p class="sub">Carmakers and their suppliers don't install apps in an instrument cluster. They integrate small, proven components. DeadlineGuard is that component today, and it grows into a product line around it.</p>
+    <div class="grid g3">
+      <div class="card"><span class="tag live">Available now</span><h3>DeadlineGuard Core</h3><p>The open-source freshness guard and QNX reference client: a pure-C library, a range service with fault injection, a full-screen cockpit panel and a step-by-step codelab. Apache-2.0.</p></div>
+      <div class="card"><span class="tag plan">Planned</span><h3>DeadlineGuard Safety Pack</h3><p>A paid package for teams working toward ISO 26262: evidence templates, an extended fault-injection test suite, integration guides and support.</p></div>
+      <div class="card"><span class="tag plan">Planned</span><h3>DeadlineGuard Monitor</h3><p>An engineering app that collects the guard's events from test benches and vehicles and shows every signal's freshness, flips and recoveries on one dashboard.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Who it's for</h3>
+        <p>The teams who build cockpit and cluster software on QNX, and who already have to show that a frozen or replayed value is caught.</p>
+        <div class="who"><span>Carmaker cockpit teams</span><span>Tier-1 cluster suppliers</span><span>EV and commercial-vehicle makers</span><span>Functional-safety consultancies</span><span>QNX integration partners</span></div>
+      </div>
+      <div class="card">
+        <h3>Beyond range</h3>
+        <p>The same three rules apply to any driver-facing value: state of charge, speed, tire pressure, charging status and driver-assist warnings. One guard pattern, every signal the driver relies on.</p>
+        <div class="who"><span>State of charge</span><span>Speed</span><span>Charging status</span><span>Driver-assist warnings</span></div>
+      </div>
+    </div>
+    <div class="cta"><a class="btn btn-gold" href="investors.html">Read the investor pitch</a></div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="kicker">Roadmap</div>
+    <h2>What's next</h2>
+    <div class="road">
+      <div class="card"><span class="tag live">Done</span><h3>Proven on QNX OS 8.0</h3><ul><li>Freshness guard library, host-tested in CI</li><li>Range service with fault injection</li><li>Cockpit with kernel deadlines and a priority display</li><li>25 of 25 on-target checks</li></ul></div>
+      <div class="card"><span class="tag plan">Next</span><h3>Production hardening</h3><ul><li><span class="mono">name_attach()</span> service discovery</li><li>Reject readings older than the service instance</li><li>QNX Screen rendering for the cluster</li><li>Tests on aarch64 hardware</li></ul></div>
+      <div class="card"><span class="tag plan">Later</span><h3>Product line</h3><ul><li>More signals: charge, speed, driver-assist</li><li>Safety Pack with ISO 26262 evidence templates</li><li>Monitor app for test benches and fleets</li><li>First pilot with a cockpit team</li></ul></div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AIZOYA · DeadlineGuard is open source under Apache-2.0 · Synthetic data only</span>
+    <span><a href="https://aizoya.com" target="_blank" rel="noopener">aizoya.com</a><a href="https://www.youtube.com/@AIZOYA_Ai" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/aizoya/deadlineguard" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+// Demo video: set data-youtube-id on #video to embed it.
+(function(){
+  var v=document.getElementById('video'), id=v.getAttribute('data-youtube-id');
+  if(id){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="DeadlineGuard demo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
+  else{v.style.cursor='pointer';v.onclick=function(){window.open('https://www.youtube.com/@AIZOYA_Ai','_blank','noopener')};}
+})();
+// Illustrative cockpit loop (timings from the recorded on-target run).
+(function(){
+  var g=document.getElementById('gauge'),gv=document.getElementById('gv'),gu=document.getElementById('gu'),ev=document.getElementById('ev');
+  var pills=[0,1,2,3].map(function(i){return document.getElementById('p'+i)});
+  var steps=[
+    {t:0,p:0,live:true,km:'387 km',u:'fresh reading · age 16 ms',e:'<span class="k">reply</span> seq=10 verdict=accept'},
+    {t:2200,p:1,live:true,km:'387 km',u:'waiting on service…',e:'<span class="k">fault</span> service stalls before MsgReceive()'},
+    {t:3000,p:2,live:false,km:'Range unavailable',u:'reading older than 300 ms',e:'<span class="k">send_fail</span> errno=ETIMEDOUT · flip at 309.5 ms'},
+    {t:5200,p:3,live:true,km:'386 km',u:'restored from a fresh reading',e:'<span class="k">restored</span> reading taken after the loss'}
+  ];
+  function run(){steps.forEach(function(s){setTimeout(function(){
+    g.classList.toggle('down',!s.live);gv.textContent=s.km;gu.textContent=s.u;
+    pills.forEach(function(p,i){p.classList.toggle('on',i===s.p)});
+    var d=document.createElement('div');d.innerHTML=s.e;ev.appendChild(d);while(ev.children.length>4)ev.removeChild(ev.firstChild);
+  },s.t)});}
+  run();setInterval(run,7600);
+})();
+</script>
+</body>
+</html>
