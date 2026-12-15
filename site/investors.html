@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeadlineGuard · Investor overview · AIZOYA</title>
+<meta name="description" content="DeadlineGuard makes a cockpit value say “unavailable” within a fixed deadline when the software behind it stalls, crashes or restarts. Built and proven on QNX OS 8.0. QNX Global Hackathon 2026, Automotive & Mobility.">
+<meta property="og:title" content="DeadlineGuard by AIZOYA">
+<meta property="og:description" content="A dashboard value that knows when it can no longer be trusted. 25 of 25 checks pass on QNX OS 8.0.">
+<meta property="og:image" content="assets/poster.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/aizoya-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#050d22; --navy-900:#0a1733; --navy-800:#0f2147; --navy-700:#16305f; --navy-600:#223f78;
+  --gold:#d4a24c; --gold-2:#f0c674; --gold-soft:rgba(212,162,76,.14);
+  --ink:#eef2fb; --ink-2:#b7c2da; --ink-3:#8593b3; --line:rgba(183,194,218,.14);
+  --ok:#3ddc97; --bad:#ff6b6b; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--navy-950);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(5,13,34,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:.2px}
+.brand img{width:34px;height:34px;border-radius:50%}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:1.6px;text-transform:uppercase}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500}
+.links a:hover{color:var(--ink)}
+.links a.btn-gold,.links a.btn-gold:hover{color:#0a1733}
+.video.hero-video{margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1a1203;box-shadow:0 10px 30px rgba(212,162,76,.25)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn-sm{padding:9px 16px;font-size:14px}
+@media(max-width:860px){.links a:not(.btn){display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:90px 0 70px}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto;height:700px;background:radial-gradient(600px 300px at 70% 30%,rgba(212,162,76,.16),transparent 70%),radial-gradient(700px 400px at 20% 10%,rgba(34,63,120,.55),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(212,162,76,.3);padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.05;letter-spacing:-1.6px;font-weight:800;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--ink-2);max-width:560px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.meta{margin-top:26px;display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-3)}
+.meta b{color:var(--ink-2);font-weight:600}
+/* cluster mock */
+.cluster{background:linear-gradient(160deg,#0d1c3d,#060f26);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.sim{font-size:12px;font-weight:600;color:var(--gold-2);background:var(--gold-soft);border:1px solid rgba(212,162,76,.3);border-radius:10px;padding:8px 12px;margin-bottom:16px}
+.cluster-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);letter-spacing:1px;text-transform:uppercase}
+.gauge{margin:26px 0 18px;height:150px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .25s,border-color .25s;border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.06)}
+.gauge .v{font-size:56px;font-weight:800;letter-spacing:-1px}
+.gauge .u{font-size:14px;color:var(--ink-2)}
+.gauge.down{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
+.gauge.down .v{font-size:30px;color:var(--bad)}
+.events{font-size:12.5px;color:var(--ink-3);min-height:84px;border-top:1px dashed var(--line);padding-top:14px}
+.events div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.events .k{color:var(--gold-2)}
+.legend{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pill{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.pill.on{border-color:var(--gold);color:var(--gold-2)}
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-1px;font-weight:800;margin:12px 0 16px;max-width:820px}
+.sub{font-size:18px;color:var(--ink-2);max-width:760px}
+.grid{display:grid;gap:20px;margin-top:44px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:960px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(22,48,95,.35),rgba(10,23,51,.35));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:8px;letter-spacing:-.2px}
+.card p{color:var(--ink-2);font-size:15.5px}
+.num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-2);font-weight:700;margin-bottom:16px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.tag.live{background:rgba(61,220,151,.12);color:var(--ok);border:1px solid rgba(61,220,151,.3)}
+.tag.plan{background:var(--gold-soft);color:var(--gold-2);border:1px solid rgba(212,162,76,.3)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:-30px;position:relative}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--navy-900);padding:26px 24px}
+.stat .n{font-size:34px;font-weight:800;letter-spacing:-.8px;color:var(--gold-2)}
+.stat .l{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+/* video */
+.video{margin-top:40px;position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.video .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.video .play{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold));display:grid;place-items:center;box-shadow:0 20px 50px rgba(212,162,76,.4)}
+.video .play:after{content:"";border-left:24px solid #1a1203;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+/* table */
+.tbl{margin-top:40px;border:1px solid var(--line);border-radius:var(--radius);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:720px}
+th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3);background:rgba(255,255,255,.02);font-weight:600}
+td{color:var(--ink-2)} td b{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.pass{color:var(--ok);font-weight:700;font-size:13px}
+.note{font-size:13.5px;color:var(--ink-3);margin-top:14px;max-width:860px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:14px;margin-top:28px}
+.rule{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.rule:before{counter-increment:r;content:counter(r);flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-2);font-weight:700;font-size:14px}
+.rule p{color:var(--ink-2)} .rule b{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:44px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.code{background:#040a1a;border:1px solid var(--line);border-radius:16px;padding:22px;font-size:13px;line-height:1.75;color:#cdd6ea;overflow:auto}
+.code .c{color:#6b7a9c} .code .k{color:var(--gold-2)} .code .f{color:#8fb8ff}
+/* pitch */
+.pitch{background:radial-gradient(800px 400px at 85% 0%,rgba(212,162,76,.12),transparent 60%),linear-gradient(180deg,var(--navy-900),var(--navy-950))}
+blockquote{margin-top:36px;font-size:clamp(19px,2.2vw,24px);line-height:1.55;font-weight:500;color:var(--ink);border-left:3px solid var(--gold);padding:6px 0 6px 26px;max-width:900px}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.who span{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:var(--ink-2)}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+@media(max-width:860px){.road{grid-template-columns:1fr}}
+.list{list-style:none;margin-top:10px}
+.list li{padding:8px 0 8px 22px;position:relative;color:var(--ink-2);font-size:15px}
+.list li b{color:var(--ink)}
+.list li:before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.road .card ul{list-style:none;margin-top:10px}
+.road .card li{padding:7px 0 7px 22px;position:relative;color:var(--ink-2);font-size:15px}
+.road .card li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* final */
+.final{text-align:center}
+.final h2{margin:12px auto 16px}
+.final .sub{margin:0 auto}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--ink-3);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.inv-hero{padding:80px 0 40px}
+.deck{display:grid;gap:28px;padding-bottom:40px}
+.slide{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:min(56vw,560px);padding:48px 56px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(700px 300px at 90% 0%,rgba(212,162,76,.10),transparent 60%),linear-gradient(160deg,#0f2147,#081430);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+@media(max-width:760px){.slide{padding:30px 24px;min-height:0}}
+.slide .no{font-size:13px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.slide h3{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.8px;line-height:1.15;margin-bottom:16px;max-width:900px}
+.slide p{color:var(--ink-2);font-size:clamp(16px,1.6vw,19px);max-width:860px}
+.slide p+p{margin-top:10px}
+.slide:after{content:"AIZOYA · DeadlineGuard";position:absolute;right:28px;bottom:20px;font-size:12px;letter-spacing:1.2px;color:var(--ink-3);text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/aizoya-logo.png" alt="AIZOYA logo"><span>DeadlineGuard<small>by AIZOYA</small></span></a>
+    <div class="links">
+      <a href="index.html#judges">For judges</a>
+      <a href="index.html#problem">Problem</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#results">Results</a>
+      <a href="index.html#product">Product</a>
+      <a class="btn btn-gold btn-sm" href="index.html#top">Overview</a>
+    </div>
+  </div>
+</nav>
+
+<header class="inv-hero">
+  <div class="wrap">
+    <span class="eyebrow">Investor overview · DeadlineGuard by AIZOYA</span>
+    <h1 style="font-size:clamp(34px,4.6vw,54px)">Trusted real-time data for <em>every driver display.</em></h1>
+    <p class="lead">The DeadlineGuard pitch deck, eight slides in the standard angel format. Detailed financials are shared in a direct conversation.</p>
+    <div class="cta"><a class="btn btn-gold" href="index.html#top">Back to the product overview</a><a class="btn btn-ghost" href="https://aizoya.com" target="_blank" rel="noopener">About AIZOYA</a></div>
+  </div>
+</header>
+
+<section style="padding-top:20px;border-top:0">
+  <div class="wrap deck">
+    <div class="slide"><div class="no">01 · Problem</div><div><h3>A frozen number looks exactly like a correct one.</h3><p>Every value in a modern vehicle cockpit, such as range, state of charge, speed and driver-assist warnings, comes from a software service that can stall, crash or restart. When it does, many displays keep showing the last value. Functional-safety practice treats a stale or replayed signal as a fault that must be detected, and engineering teams spend significant effort proving they catch it.</p></div></div>
+<div class="slide"><div class="no">02 · Solution</div><div><h3>A display that refuses to show data it can't vouch for.</h3><p>DeadlineGuard combines three freshness rules with QNX kernel deadlines and a high-priority display thread. When data goes stale, the driver sees "unavailable" within a fixed bound, and the value returns only from a fresh reading taken after the fault. DeadlineGuard Core is open source and available today; planned commercial products build on it: a Safety Pack with certification evidence, tests and support, and a Monitor application for test benches and fleets.</p></div></div>
+<div class="slide"><div class="no">03 · Market</div><div><h3>Built where the platform already is.</h3><p>QNX reports its software in more than 275 million vehicles, and the instrument cluster and digital cockpit are where that software meets the driver. The same need applies to electric, commercial and specialty vehicles, and to other safety-relevant displays.</p></div></div>
+<div class="slide"><div class="no">04 · Business model</div><div><h3>Open core with commercial offerings.</h3><p>The open-source core drives adoption among developers. Revenue is planned from commercial licenses for the Safety Pack, subscriptions to the Monitor application, and professional integration services for engineering teams.</p></div></div>
+<div class="slide"><div class="no">05 · Traction</div><div><h3>Proven on QNX OS 8.0.</h3><p>All 25 checks across seven fault cases pass on QNX OS 8.0 (x86_64, QEMU), with recorded logs and thread-state snapshots published in the repository. The project is open source under Apache-2.0 and was entered in the QNX Global Hackathon 2026, Automotive &amp; Mobility track. These are engineering results, not yet customer deployments.</p></div></div>
+<div class="slide"><div class="no">06 · Competition</div><div><h3>Complements what teams already use.</h3><p>Teams today rely on end-to-end protection schemes and in-house watchdogs. DeadlineGuard adds a small, tested pattern focused on what the driver actually sees, including the case where a client is still blocked in the kernel, with ready-made evidence to support safety work.</p></div></div>
+<div class="slide"><div class="no">07 · Team</div><div><h3>AIZOYA</h3><p>AIZOYA builds AI-assisted software products that solve real-world problems, from idea to market. DeadlineGuard was designed and tested by AIZOYA's founder, Franklyn Rosario (MBA, IT Management).</p></div></div>
+<div class="slide"><div class="no">08 · The ask</div><div><h3>Pilot partners and early conversations.</h3><p>We are looking for engineering teams who want to pilot DeadlineGuard on one signal in their test bench, introductions within the QNX partner ecosystem, and early-stage investors interested in automotive and embedded software.</p><div class="cta"><a class="btn btn-gold" href="https://aizoya.com" target="_blank" rel="noopener">Contact AIZOYA</a></div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AIZOYA · DeadlineGuard is open source under Apache-2.0 · Synthetic data only</span>
+    <span><a href="https://aizoya.com" target="_blank" rel="noopener">aizoya.com</a><a href="https://www.youtube.com/@AIZOYA_Ai" target="_blank" rel="noopener">YouTube</a><a href="https://github.com/aizoya/deadlineguard" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -35,6 +35,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .links{display:flex;gap:26px;align-items:center}
 .links a{text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500}
 .links a:hover{color:var(--ink)}
+.links a.btn-gold,.links a.btn-gold:hover{color:#0a1733}
+.video.hero-video{margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1a1203;box-shadow:0 10px 30px rgba(212,162,76,.25)}
@@ -152,8 +154,7 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#product">Product</a>
-      <a href="#investors">Investors</a>
-      <a class="btn btn-gold btn-sm" href="#demo">Watch the demo</a>
+      <a class="btn btn-gold btn-sm" href="investors.html">Investors</a>
     </div>
   </div>
 </nav>
@@ -164,14 +165,18 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
       <span class="eyebrow">QNX Global Hackathon 2026 · Automotive &amp; Mobility</span>
       <h1>A dashboard value that knows when it can <em>no longer be trusted.</em></h1>
       <p class="lead">When the software behind a cockpit value stalls, crashes or restarts, most dashboards keep showing the last number. DeadlineGuard shows <b>“Range unavailable”</b> within a fixed deadline instead, and brings the value back only from a fresh reading. Built and proven on QNX OS 8.0.</p>
+      <div class="video hero-video" id="video" data-youtube-id="Kbe3jSMk3E4">
+      <img class="poster" src="assets/poster.png" alt="DeadlineGuard demo video poster">
+      <div class="soon"><div class="play"></div><div style="font-weight:600">Demo video</div><div style="color:var(--ink-2);font-size:14px">Watch on the AIZOYA YouTube channel</div></div>
+    </div>
       <div class="cta">
-        <a class="btn btn-gold" href="#demo">▶ Watch the 2-minute demo</a>
+        <a class="btn btn-gold" href="#judges">For the judges</a>
         <a class="btn btn-ghost" href="https://github.com/aizoya/deadlineguard" target="_blank" rel="noopener">View the code on GitHub</a>
       </div>
       <div class="meta"><span><b>QNX OS 8.0</b> · QNX SDP 8.0</span><span><b>25 / 25</b> on-target checks pass</span><span><b>Apache-2.0</b> open source</span></div>
     </div>
     <div class="cluster" aria-label="Simulated preview of the cockpit panel">
-      <div class="sim">Simulated preview, not the recorded run. Timings shown are taken from the on-target results below.</div>
+      <div class="sim">Simulated preview, not the recorded run. Timings shown are taken from the on-target results on this page.</div>
       <div class="cluster-top"><span>EV range · cockpit</span><span id="clk" class="mono">SIMULATION</span></div>
       <div class="gauge" id="gauge"><div class="v mono" id="gv">387 km</div><div class="u" id="gu">fresh reading · age 16 ms</div></div>
       <div class="events mono" id="ev"></div>
@@ -189,17 +194,7 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
   </div>
 </div>
 
-<section id="demo">
-  <div class="wrap">
-    <div class="kicker">Demo</div>
-    <h2>See it run on QNX OS 8.0</h2>
-    <p class="sub">The cockpit panel live, then each fault: a stall, a late reply, a crash, a restart that tries to replay an old number. Everything shown comes from the recorded on-target run.</p>
-    <div class="video" id="video" data-youtube-id="Kbe3jSMk3E4">
-      <img class="poster" src="assets/poster.png" alt="DeadlineGuard demo video poster">
-      <div class="soon"><div class="play"></div><div style="font-weight:600">Demo video</div><div style="color:var(--ink-2);font-size:14px">Watch on the AIZOYA YouTube channel</div></div>
-    </div>
-  </div>
-</section>
+
 
 <section id="judges">
   <div class="wrap">
@@ -309,48 +304,7 @@ rc = <span class="f">MsgSend</span>(coid, &amp;req, sizeof req,
         <div class="who"><span>State of charge</span><span>Speed</span><span>Charging status</span><span>Driver-assist warnings</span></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="investors" class="pitch">
-  <div class="wrap">
-    <div class="kicker">For investors</div>
-    <h2>The 30-second pitch</h2>
-    <blockquote>“Every carmaker building on QNX has to prove its dashboard never shows a value it can't vouch for. DeadlineGuard is the small, open component that does that, already proven on QNX OS 8.0. We grow through the open-source core, then sell the Safety Pack, integration work with cockpit teams, and the Monitor app that tracks every signal's health across a program.”</blockquote>
-    <div class="grid g4">
-      <div class="card"><h3>Problem</h3><p>Stale cockpit values look correct. Safety work treats them as faults that must be detected.</p></div>
-      <div class="card"><h3>Solution</h3><p>Three freshness rules plus QNX kernel deadlines and a display that never waits.</p></div>
-      <div class="card"><h3>Market</h3><p>QNX reports its software in more than 275 million vehicles, with the cockpit where it meets the driver.</p></div>
-      <div class="card"><h3>Business model <span class="tag plan" style="margin:0 0 0 6px;vertical-align:middle">Plan</span></h3><p>Open core; paid Safety Pack licenses per program, integration services, and Monitor subscriptions.</p></div>
-    </div>
-    <div class="grid g2">
-      <div class="card">
-        <h3>How we make money <span class="tag plan" style="margin:0 0 0 6px;vertical-align:middle">Plan</span></h3>
-        <ul class="list">
-          <li><b>Core, free and open source:</b> builds adoption and trust with QNX developers.</li>
-          <li><b>Safety Pack license:</b> paid per vehicle program, with ISO 26262 evidence templates, extended fault tests and support.</li>
-          <li><b>Monitor app subscription:</b> per test bench or fleet, to watch every signal's freshness in one dashboard.</li>
-          <li><b>Integration services:</b> fixed-scope projects to fit the guard into a team's cockpit software.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Who we'll sell to first</h3>
-        <ul class="list">
-          <li><b>Tier-1 cluster and cockpit suppliers</b> building on QNX for several carmakers at once.</li>
-          <li><b>EV makers and EV startups</b>, where range and charge readouts drive every trip.</li>
-          <li><b>Commercial and specialty vehicles:</b> buses, trucks, agriculture and construction machines.</li>
-          <li><b>Safety consultancies and test labs</b> as resale and integration partners.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="card" style="margin-top:20px">
-      <h3>How AIZOYA reuses this technology</h3>
-      <p>The rule at the heart of DeadlineGuard, never show stale data as live, applies far beyond cars. AIZOYA plans to carry the same freshness guard and the same evidence-first testing (fault injection plus recorded proof) into its other products that show live status, such as order, delivery and dispatch screens, and to offer fault-injection test packs as a service.</p>
-    </div>
-    <div class="card" style="margin-top:20px">
-      <h3>What we're looking for</h3>
-      <p>Pilot partners: cockpit and cluster teams on QNX who want to try DeadlineGuard on one signal in their test bench, and introductions to the QNX partner ecosystem.</p>
-    </div>
+    <div class="cta"><a class="btn btn-gold" href="investors.html">Read the investor pitch</a></div>
   </div>
 </section>
 
