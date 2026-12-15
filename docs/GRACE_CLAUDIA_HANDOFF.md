@@ -35,3 +35,6 @@ Franklyn's terminal photo shows Ubuntu configured `qemu-system-x86` and `qemu-ut
 
 ### 8:02 a.m. PT | Ubuntu GitHub authentication verified
 The terminal photo confirms GitHub CLI authentication completed with HTTPS; graphics warnings did not block it. Grace provided the guarded toolchain, private clone and target-run command with a disposable test key. Existing uncommitted work, results, or VM files trigger a stop. No clone, native build or target outcome verified yet. No push or publication requested.
+
+### 8:03 a.m. PT | QNX image built; boot stopped at brctl
+Franklyn’s terminal photo shows `mkqnximage` building an x86_64 QEMU disk from `~/qnx800/target/qnx`, then returning `Cannot find brctl.` No guest SSH, test table or recovery evidence yet. Grace identified Ubuntu `bridge-utils` and gave a retry using a separate scratch image directory and key, with a stop if `results` exists. Earlier image output stays intact. Franklyn handles sudo.
