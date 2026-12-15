@@ -123,6 +123,10 @@ blockquote{margin-top:36px;font-size:clamp(19px,2.2vw,24px);line-height:1.55;fon
 /* roadmap */
 .road{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
 @media(max-width:860px){.road{grid-template-columns:1fr}}
+.list{list-style:none;margin-top:10px}
+.list li{padding:8px 0 8px 22px;position:relative;color:var(--ink-2);font-size:15px}
+.list li b{color:var(--ink)}
+.list li:before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .road .card ul{list-style:none;margin-top:10px}
 .road .card li{padding:7px 0 7px 22px;position:relative;color:var(--ink-2);font-size:15px}
 .road .card li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
@@ -143,6 +147,7 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/aizoya-logo.png" alt="AIZOYA logo"><span>DeadlineGuard<small>by AIZOYA</small></span></a>
     <div class="links">
+      <a href="#judges">For judges</a>
       <a href="#problem">Problem</a>
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
@@ -193,6 +198,21 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
       <img class="poster" src="assets/poster.png" alt="DeadlineGuard demo video poster">
       <div class="soon"><div class="play"></div><div style="font-weight:600">Demo video</div><div style="color:var(--ink-2);font-size:14px">Watch on the AIZOYA YouTube channel</div></div>
     </div>
+  </div>
+</section>
+
+<section id="judges">
+  <div class="wrap">
+    <div class="kicker">For the judges</div>
+    <h2>Where DeadlineGuard answers each judging criterion</h2>
+    <p class="sub">QNX Global Hackathon 2026, Automotive &amp; Mobility track. Every claim below points to code or recorded evidence in the public repository.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Technological Implementation</h3><p>Raw QNX channels, <span class="mono">TimerTimeout()</span> on SEND and REPLY before every <span class="mono">MsgSend()</span>, <span class="mono">_NTO_CHF_UNBLOCK</span> pulses with a <span class="mono">MsgInfo()</span> check, and a <span class="mono">SCHED_FIFO</span> display thread. <span class="mono">pidin</span> snapshots show the SEND- and REPLY-blocked states on target.</p></div>
+      <div class="card"><h3>Design</h3><p>A full-screen cockpit panel (<span class="mono">dg_cockpit --tui</span>), seven scripted fault cases with a PASS/FAIL table, and a step-by-step codelab a new QNX developer can follow.</p></div>
+      <div class="card"><h3>Potential Impact</h3><p>Instrument clusters and digital cockpits, where QNX is widely deployed and where a frozen or replayed value is a fault safety teams must detect.</p></div>
+      <div class="card"><h3>Innovation</h3><p>Case T4: the display stays honest while the requester is still blocked in the kernel under <span class="mono">_NTO_CHF_UNBLOCK</span> (flip at 318.0 ms with <span class="mono">requester_blocked=1</span>), a case many designs quietly assume away.</p></div>
+    </div>
+    <div class="cta"><a class="btn btn-ghost" href="https://github.com/aizoya/deadlineguard/blob/HEAD/results/summary.md" target="_blank" rel="noopener">On-target evidence</a><a class="btn btn-ghost" href="https://github.com/aizoya/deadlineguard/blob/HEAD/docs/CODELAB.md" target="_blank" rel="noopener">Codelab</a><a class="btn btn-ghost" href="https://github.com/aizoya/deadlineguard#run-it" target="_blank" rel="noopener">Run instructions</a></div>
   </div>
 </section>
 
@@ -302,6 +322,30 @@ rc = <span class="f">MsgSend</span>(coid, &amp;req, sizeof req,
       <div class="card"><h3>Solution</h3><p>Three freshness rules plus QNX kernel deadlines and a display that never waits.</p></div>
       <div class="card"><h3>Market</h3><p>QNX reports its software in more than 275 million vehicles, with the cockpit where it meets the driver.</p></div>
       <div class="card"><h3>Business model <span class="tag plan" style="margin:0 0 0 6px;vertical-align:middle">Plan</span></h3><p>Open core; paid Safety Pack licenses per program, integration services, and Monitor subscriptions.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>How we make money <span class="tag plan" style="margin:0 0 0 6px;vertical-align:middle">Plan</span></h3>
+        <ul class="list">
+          <li><b>Core, free and open source:</b> builds adoption and trust with QNX developers.</li>
+          <li><b>Safety Pack license:</b> paid per vehicle program, with ISO 26262 evidence templates, extended fault tests and support.</li>
+          <li><b>Monitor app subscription:</b> per test bench or fleet, to watch every signal's freshness in one dashboard.</li>
+          <li><b>Integration services:</b> fixed-scope projects to fit the guard into a team's cockpit software.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Who we'll sell to first</h3>
+        <ul class="list">
+          <li><b>Tier-1 cluster and cockpit suppliers</b> building on QNX for several carmakers at once.</li>
+          <li><b>EV makers and EV startups</b>, where range and charge readouts drive every trip.</li>
+          <li><b>Commercial and specialty vehicles:</b> buses, trucks, agriculture and construction machines.</li>
+          <li><b>Safety consultancies and test labs</b> as resale and integration partners.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>How AIZOYA reuses this technology</h3>
+      <p>The rule at the heart of DeadlineGuard, never show stale data as live, applies far beyond cars. AIZOYA plans to carry the same freshness guard and the same evidence-first testing (fault injection plus recorded proof) into its other products that show live status, such as order, delivery and dispatch screens, and to offer fault-injection test packs as a service.</p>
     </div>
     <div class="card" style="margin-top:20px">
       <h3>What we're looking for</h3>
