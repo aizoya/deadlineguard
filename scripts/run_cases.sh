@@ -85,15 +85,17 @@ cleanup() {
 }
 
 start_srv() { # dir args...
+  # ${1+"$@"}: under set -u, some ksh-derived shells treat an empty "$@" as
+  # an unset parameter and abort the call before the program starts.
   d=$1; shift
-  "$BIN/dg_range_srv" "$@" >> "$d/srv.log" 2>&1 &
+  "$BIN/dg_range_srv" ${1+"$@"} >> "$d/srv.log" 2>&1 &
   SRV=$!
   sleep 1 # let it publish its address
 }
 
 cockpit() { # dir duration args...
   d=$1; s=$2; shift 2
-  "$BIN/dg_cockpit" --duration-s "$s" --log "$d/cockpit.log" "$@" &
+  "$BIN/dg_cockpit" --duration-s "$s" --log "$d/cockpit.log" ${1+"$@"} &
   CK=$!
 }
 
