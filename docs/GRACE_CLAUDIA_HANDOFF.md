@@ -29,3 +29,6 @@ Grace successfully ran `ls` in the guest. Both `~/qnx` and `~/qnx800` exist. No 
 
 ### 7:44 a.m. PT | Guest preflight returned
 Franklyn ran the exact read-only command in Ubuntu. `~/qnx800/qnxsdp-env.sh` exists and is executable. `command -v git qemu-system-x86_64 make` returned no paths; `~/deadlineguard` did not appear at the tested path. Do not reinstall QNX. Franklyn is handling sudo for Ubuntu packages. Grace will verify the loaded `qcc` toolchain, package paths and exact private checkout next. SDK usability and QNX target execution are unverified.
+
+### 7:51 a.m. PT | QEMU packages installed
+Franklyn's terminal photo shows Ubuntu configured `qemu-system-x86` and `qemu-utils` and returned to the shell prompt without a visible error. SDK loading, `qcc`, `mkqnximage`, private GitHub access from within Ubuntu, and a target run are still unverified. Grace sent the combined toolchain/auth check, no terms or credentials handled.
