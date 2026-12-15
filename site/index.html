@@ -48,7 +48,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero:before{content:"";position:absolute;inset:-30% -10% auto;height:700px;background:radial-gradient(600px 300px at 70% 30%,rgba(212,162,76,.16),transparent 70%),radial-gradient(700px 400px at 20% 10%,rgba(34,63,120,.55),transparent 70%);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 @media(max-width:960px){.hero .wrap{grid-template-columns:1fr}}
-.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(212,162,76,.3);padding:7px 14px;border-radius:999px}
+.eyebrow{display:inline-flex;flex-wrap:wrap;justify-content:center;text-align:center;column-gap:10px;row-gap:2px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(212,162,76,.3);padding:7px 14px;border-radius:999px}
 h1{font-size:clamp(38px,5.4vw,62px);line-height:1.05;letter-spacing:-1.6px;font-weight:800;margin:22px 0 20px}
 h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:19px;color:var(--ink-2);max-width:560px}
@@ -141,6 +141,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--ink-3);font-s
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:640px){.eyebrow{display:flex;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;font-size:11.5px;letter-spacing:1px;padding:8px 16px;line-height:1.5}.eyebrow .sep{display:none}.eyebrow>span{display:block;width:100%}}
+.btn-gold,.btn-gold:hover,a.btn-gold:visited{color:#0a1733}
 </style>
 </head>
 <body>
@@ -162,7 +164,7 @@ footer a{color:var(--ink-2);text-decoration:none;margin-left:18px}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">QNX Global Hackathon 2026 · Automotive &amp; Mobility</span>
+      <span class="eyebrow"><span>QNX Global Hackathon 2026</span><span class="sep">·</span><span>Automotive &amp; Mobility</span></span>
       <h1>A dashboard value that knows when it can <em>no longer be trusted.</em></h1>
       <p class="lead">When the software behind a cockpit value stalls, crashes or restarts, most dashboards keep showing the last number. DeadlineGuard shows <b>“Range unavailable”</b> within a fixed deadline instead, and brings the value back only from a fresh reading. Built and proven on QNX OS 8.0.</p>
       <div class="video hero-video" id="video" data-youtube-id="Kbe3jSMk3E4">
