@@ -32,3 +32,6 @@ Franklyn ran the exact read-only command in Ubuntu. `~/qnx800/qnxsdp-env.sh` exi
 
 ### 7:51 a.m. PT | QEMU packages installed
 Franklyn's terminal photo shows Ubuntu configured `qemu-system-x86` and `qemu-utils` and returned to the shell prompt without a visible error. SDK loading, `qcc`, `mkqnximage`, private GitHub access from within Ubuntu, and a target run are still unverified. Grace sent the combined toolchain/auth check, no terms or credentials handled.
+
+### 8:02 a.m. PT | Ubuntu GitHub authentication verified
+The terminal photo confirms GitHub CLI authentication completed with HTTPS; graphics warnings did not block it. Grace provided the guarded toolchain, private clone and target-run command with a disposable test key. Existing uncommitted work, results, or VM files trigger a stop. No clone, native build or target outcome verified yet. No push or publication requested.
