@@ -41,3 +41,6 @@ Franklyn’s terminal photo shows `mkqnximage` building an x86_64 QEMU disk from
 
 ### 8:05 a.m. PT | Runner halted at QEMU network discovery
 Terminal shows missing `ifconfig` and `arp`, `dnsmasq: unknown interface br0`, blank target IP and SSH wait. No KVM, so emulation will be slower if networking proceeds. `mkqnximage` reported configuring the bridge helper and allowing br0/virbr0 inside Ubuntu. Grace asked Franklyn to interrupt the empty-IP wait, install Ubuntu `net-tools`, and check `pgrep -af '[q]emu-system-x86_64'` before one isolated retry. Do not launch a duplicate instance or make broad network/security changes. No target tests have run yet.
+
+### 8:41 a.m. PT | First QEMU run has no target evidence
+`net-tools` installation finished; PID 8400 was observed running in software emulation with `-netdev bridge,br=br0`. At 8:39 `ip neigh show dev br0` returned no entries. At 8:40 `/proc/8400/cwd/output/qemu.out` returned `No such file or directory`; this does not establish whether QEMU exited. Grace asked for `ps -p 8400` before retrying. Do not run competing VMs or use a build-only fallback as target proof. Franklyn confirmed Claudia is aware of the review handoff. The Devpost and video drafts are reported ready; keep them on hold until results are checked. Nothing published or submitted.
