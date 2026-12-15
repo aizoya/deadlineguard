@@ -23,3 +23,6 @@
 ## Handoff protocol
 
 Keep execution on the existing entry branch or a scoped evidence branch; Franklyn merges. One writer for the live test and one reviewer. Each update should give time in PT, exact commit, evidence path, status, owner and decision needed. The status and evidence should live in GitHub so Franklyn does not have to relay progress. Neither a prepared entry nor a GitHub draft is a submission.
+
+### 7:34 a.m. PT preflight update
+Grace successfully ran `ls` in the guest. Both `~/qnx` and `~/qnx800` exist. No top-level `~/deadlineguard` was listed; a checkout could exist elsewhere. This verifies directories only, not `qnxsdp-env.sh`, usable `qcc`, QEMU, or a target result. Check those next. Do not reinstall QNX just because the software center is open.
