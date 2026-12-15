@@ -1,0 +1,80 @@
+33629420363 srv start pid=1429526 chid=1 unblock=0 pre_recv_ms=0 post_recv_ms=2000 stall_every=100000 stall_after=10 exit_after_recv=0 replay_stale=0
+34673489360 srv recv seq=1 n=1
+34674872224 srv reply seq=1 range_x10=3873 sample_ns=34671640960
+34780291831 srv recv seq=2 n=2
+34780598177 srv reply seq=2 range_x10=3874 sample_ns=34777483071
+34885705292 srv recv seq=3 n=3
+34886020637 srv reply seq=3 range_x10=3875 sample_ns=34883431666
+34994944299 srv recv seq=4 n=4
+34996328036 srv reply seq=4 range_x10=3876 sample_ns=34990039104
+35106952904 srv recv seq=5 n=5
+35107335675 srv reply seq=5 range_x10=3871 sample_ns=35101329218
+35215482397 srv recv seq=6 n=6
+35216102878 srv reply seq=6 range_x10=3872 sample_ns=35211215649
+35324865443 srv recv seq=7 n=7
+35325355117 srv reply seq=7 range_x10=3873 sample_ns=35320954379
+35435271241 srv recv seq=8 n=8
+35435782474 srv reply seq=8 range_x10=3874 sample_ns=35431278754
+35543405503 srv recv seq=9 n=9
+35543797159 srv reply seq=9 range_x10=3875 sample_ns=35538639157
+35658758071 srv recv seq=10 n=10
+35659710226 srv reply seq=10 range_x10=3875 sample_ns=35651559492
+35769292661 srv recv seq=11 n=11
+35770032159 srv stall post_recv 2000 ms (client REPLY-blocked)
+37771962353 srv late_reply seq=11 MsgReply errno=3 (No such process)
+37775767390 srv recv seq=17 n=12
+37776025520 srv reply seq=17 range_x10=3874 sample_ns=37773019070
+37882299733 srv recv seq=18 n=13
+37883334663 srv reply seq=18 range_x10=3868 sample_ns=37879471808
+37987659294 srv recv seq=19 n=14
+37987887160 srv reply seq=19 range_x10=3869 sample_ns=37985963758
+38096210089 srv recv seq=20 n=15
+38097242452 srv reply seq=20 range_x10=3870 sample_ns=38090857931
+38203529659 srv recv seq=21 n=16
+38203812732 srv reply seq=21 range_x10=3872 sample_ns=38200660666
+38311789705 srv recv seq=22 n=17
+38312235006 srv reply seq=22 range_x10=3873 sample_ns=38307430974
+38417644125 srv recv seq=23 n=18
+38417922859 srv reply seq=23 range_x10=3874 sample_ns=38416107637
+38523165458 srv recv seq=24 n=19
+38524120671 srv reply seq=24 range_x10=3868 sample_ns=38521144264
+38628824047 srv recv seq=25 n=20
+38629119680 srv reply seq=25 range_x10=3869 sample_ns=38625738415
+38734611153 srv recv seq=26 n=21
+38734878834 srv reply seq=26 range_x10=3870 sample_ns=38732914211
+38841652566 srv recv seq=27 n=22
+38841984510 srv reply seq=27 range_x10=3871 sample_ns=38837544493
+38945099181 srv recv seq=28 n=23
+38945396889 srv reply seq=28 range_x10=3872 sample_ns=38943185395
+39056433407 srv recv seq=29 n=24
+39057112254 srv reply seq=29 range_x10=3873 sample_ns=39051280508
+39161870859 srv recv seq=30 n=25
+39162134991 srv reply seq=30 range_x10=3874 sample_ns=39159474936
+39268789091 srv recv seq=31 n=26
+39269160553 srv reply seq=31 range_x10=3868 sample_ns=39265401728
+39378059978 srv recv seq=32 n=27
+39378685545 srv reply seq=32 range_x10=3869 sample_ns=39372983970
+39485589002 srv recv seq=33 n=28
+39486301288 srv reply seq=33 range_x10=3870 sample_ns=39482162225
+39591961537 srv recv seq=34 n=29
+39592553078 srv reply seq=34 range_x10=3871 sample_ns=39589202239
+39699533155 srv recv seq=35 n=30
+39699866440 srv reply seq=35 range_x10=3871 sample_ns=39696531175
+39806056670 srv recv seq=36 n=31
+39806657922 srv reply seq=36 range_x10=3873 sample_ns=39802374001
+39913879285 srv recv seq=37 n=32
+39914294936 srv reply seq=37 range_x10=3867 sample_ns=39909518747
+40021226642 srv recv seq=38 n=33
+40021804994 srv reply seq=38 range_x10=3868 sample_ns=40017902627
+40128309281 srv recv seq=39 n=34
+40128935090 srv reply seq=39 range_x10=3869 sample_ns=40124796652
+40235103071 srv recv seq=40 n=35
+40236026857 srv reply seq=40 range_x10=3870 sample_ns=40231683718
+40343016707 srv recv seq=41 n=36
+40343388077 srv reply seq=41 range_x10=3871 sample_ns=40339464157
+40452999615 srv recv seq=42 n=37
+40453390333 srv reply seq=42 range_x10=3872 sample_ns=40447752937
+40562022879 srv recv seq=43 n=38
+40562439787 srv reply seq=43 range_x10=3873 sample_ns=40557349712
+40671531358 srv recv seq=44 n=39
+40672317528 srv late_reply seq=44 MsgReply errno=3 (No such process)

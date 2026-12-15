@@ -1,7 +1,5 @@
 # DeadlineGuard: a cockpit value that knows when it can no longer be trusted
 
-*Draft for the QNX Global Hackathon 2026 submission form. Replace the bracketed parts after the on-target run.*
-
 ## Inspiration
 
 A driver plans the next charging stop around the range on the dashboard. When the software behind that number hangs, crashes or restarts, most displays keep showing the last value. A frozen number looks exactly like a correct one. Functional-safety thinking says a value you cannot vouch for should not be shown at all.
@@ -20,7 +18,7 @@ DeadlineGuard is a pattern and a working reference on QNX OS 8.0. A range servic
 
 ## The QNX-specific insight
 
-With `_NTO_CHF_UNBLOCK`, which careful servers use, a client timeout does not free a REPLY-blocked client. Many designs quietly assume it does. Our case T4 shows the display flipping to "Range unavailable" while the requester is still blocked in the kernel. [Observed on target: fill in from results/summary.md.]
+With `_NTO_CHF_UNBLOCK`, which careful servers use, a client timeout does not free a REPLY-blocked client. Many designs quietly assume it does. Our case T4 shows the display flipping to "Range unavailable" while the requester is still blocked in the kernel. On QNX OS 8.0 the display flipped 318.0 ms after the last good sample with `requester_blocked=1`, `pidin` showed the cockpit thread REPLY-blocked, and the server logged the unblock pulse (`results/summary.md`, T4).
 
 ## Who needs this
 
@@ -36,7 +34,7 @@ DeadlineGuard gives those teams a small, reusable piece for that job on QNX 8.0:
 | Kernel deadline before every request | `src/dg_cockpit.c`: requester thread, `TimerTimeout()` then `MsgSend()` |
 | Display that never waits on messaging | `src/dg_cockpit.c`: `display()` thread at `SCHED_FIFO` 20 |
 | Service with fault injection, unblock pulses, `MsgInfo()` check | `src/dg_range_srv.c` |
-| Seven cases on the target with PASS/FAIL and `pidin` snapshots | `scripts/run_cases.sh`, output in `results/summary.md` [after the on-target run] |
+| Seven cases on the target with PASS/FAIL and `pidin` snapshots | `scripts/run_cases.sh`, output in `results/summary.md` (25 of 25 pass) |
 | Host unit tests mirroring every case | `tests/test_guard.c` (`make test`) |
 | Step-by-step codelab | `docs/CODELAB.md` |
 
@@ -46,7 +44,7 @@ DeadlineGuard gives those teams a small, reusable piece for that job on QNX 8.0:
 
 ## Accomplishments
 
-[Fill in from the on-target run: number of cases passing, measured detection time.]
+All 25 checks in the seven cases pass on QNX OS 8.0 in QEMU (x86_64). Detection times measured on target: 309.5 ms (SEND stall), 314.0 ms (REPLY stall), 318.0 ms (requester still blocked in the kernel), all inside the configured 300 ms age limit plus one 20 ms tick, and 115.2 ms when the service died. After a restart the cockpit reconnected and restored the range only from a fresh reading; replayed old readings were rejected as too old or as pre-outage.
 
 ## What we learned
 
@@ -60,4 +58,4 @@ How QNX's SEND and REPLY blocked states behave under timeouts, and that the hone
 
 QNX OS 8.0, QNX SDP 8.0 (`qcc`), QEMU via `mkqnximage`, C11, POSIX threads.
 
-**Repo:** [public repo link] · **Codelab:** docs/CODELAB.md · **License:** Apache-2.0
+**Repo:** https://github.com/aizoya/deadlineguard · **Codelab:** docs/CODELAB.md · **License:** Apache-2.0

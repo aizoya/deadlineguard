@@ -1,0 +1,55 @@
+59250479030 cockpit start timeout_ms=200 period_ms=100 max_age_ms=300 tick_ms=20 addr_file=/tmp/dg_range.addr
+59252487175 cockpit DISPLAY Range unavailable cause=startup
+59253569497 cockpit display_thread policy=SCHED_FIFO priority=20
+59256703687 cockpit connect pid=2748438 chid=1 coid=1073741825
+59260700907 cockpit reply seq=1 echo=1 verdict=accept range_x10=3874 sample_age_ms=2.7 elapsed_ms=3.1 instance_ns=58217081957
+59274295432 cockpit DISPLAY range=387.4 km soc=92.2% sample_age_ms=16.5
+59368293631 cockpit reply seq=2 echo=2 verdict=accept range_x10=3875 sample_age_ms=4.2 elapsed_ms=4.3 instance_ns=58217081957
+59475887530 cockpit reply seq=3 echo=3 verdict=accept range_x10=3876 sample_age_ms=3.0 elapsed_ms=3.1 instance_ns=58217081957
+59580844245 cockpit reply seq=4 echo=4 verdict=accept range_x10=3870 sample_age_ms=3.0 elapsed_ms=3.1 instance_ns=58217081957
+59685891209 cockpit reply seq=5 echo=5 verdict=accept range_x10=3871 sample_age_ms=2.3 elapsed_ms=2.6 instance_ns=58217081957
+59793545576 cockpit reply seq=6 echo=6 verdict=accept range_x10=3872 sample_age_ms=4.4 elapsed_ms=4.6 instance_ns=58217081957
+59899069212 cockpit reply seq=7 echo=7 verdict=accept range_x10=3873 sample_age_ms=2.3 elapsed_ms=2.4 instance_ns=58217081957
+60006597366 cockpit reply seq=8 echo=8 verdict=accept range_x10=3875 sample_age_ms=3.9 elapsed_ms=4.0 instance_ns=58217081957
+60111459585 cockpit reply seq=9 echo=9 verdict=accept range_x10=3876 sample_age_ms=2.5 elapsed_ms=2.5 instance_ns=58217081957
+60216932937 cockpit reply seq=10 echo=10 verdict=accept range_x10=3870 sample_age_ms=3.6 elapsed_ms=3.7 instance_ns=58217081957
+60319773657 cockpit send_fail seq=11 errno=9 (Bad file descriptor) elapsed_ms=0.1
+60320716852 cockpit detach reason=Bad file descriptor
+60334204707 cockpit DISPLAY Range unavailable cause=service_gone detect_ms_after_sample=106.3 requester_blocked=0
+61599694587 cockpit connect pid=2793494 chid=1 coid=1073741825
+61601499223 cockpit reply seq=12 echo=12 verdict=reject_too_old range_x10=3870 sample_age_ms=1388.1 elapsed_ms=0.9 instance_ns=61356117621
+61707247112 cockpit reply seq=13 echo=13 verdict=reject_too_old range_x10=3870 sample_age_ms=1493.9 elapsed_ms=1.4 instance_ns=61356117621
+61811867886 cockpit reply seq=14 echo=14 verdict=reject_too_old range_x10=3870 sample_age_ms=1598.5 elapsed_ms=1.5 instance_ns=61356117621
+61916395051 cockpit reply seq=15 echo=15 verdict=reject_too_old range_x10=3870 sample_age_ms=1703.0 elapsed_ms=1.6 instance_ns=61356117621
+62022180492 cockpit reply seq=16 echo=16 verdict=reject_too_old range_x10=3870 sample_age_ms=1808.8 elapsed_ms=1.7 instance_ns=61356117621
+62127077583 cockpit reply seq=17 echo=17 verdict=reject_too_old range_x10=3870 sample_age_ms=1913.7 elapsed_ms=1.1 instance_ns=61356117621
+62234788709 cockpit reply seq=18 echo=18 verdict=reject_too_old range_x10=3870 sample_age_ms=2021.4 elapsed_ms=1.7 instance_ns=61356117621
+62341369344 cockpit reply seq=19 echo=19 verdict=reject_too_old range_x10=3870 sample_age_ms=2128.0 elapsed_ms=1.7 instance_ns=61356117621
+62459020103 cockpit reply seq=20 echo=20 verdict=reject_too_old range_x10=3870 sample_age_ms=2245.7 elapsed_ms=11.9 instance_ns=61356117621
+62564045482 cockpit reply seq=21 echo=21 verdict=reject_too_old range_x10=3870 sample_age_ms=2350.7 elapsed_ms=1.6 instance_ns=61356117621
+62668159273 cockpit reply seq=22 echo=22 verdict=reject_too_old range_x10=3870 sample_age_ms=2454.8 elapsed_ms=0.9 instance_ns=61356117621
+62772303667 cockpit reply seq=23 echo=23 verdict=reject_too_old range_x10=3870 sample_age_ms=2558.9 elapsed_ms=0.8 instance_ns=61356117621
+62875585364 cockpit reply seq=24 echo=24 verdict=reject_too_old range_x10=3870 sample_age_ms=2662.2 elapsed_ms=0.7 instance_ns=61356117621
+62978874961 cockpit reply seq=25 echo=25 verdict=reject_too_old range_x10=3870 sample_age_ms=2765.5 elapsed_ms=0.6 instance_ns=61356117621
+63082901563 cockpit reply seq=26 echo=26 verdict=reject_too_old range_x10=3870 sample_age_ms=2869.5 elapsed_ms=0.6 instance_ns=61356117621
+63187973668 cockpit reply seq=27 echo=27 verdict=reject_too_old range_x10=3870 sample_age_ms=2974.6 elapsed_ms=1.7 instance_ns=61356117621
+63294321383 cockpit reply seq=28 echo=28 verdict=reject_too_old range_x10=3870 sample_age_ms=3081.0 elapsed_ms=3.0 instance_ns=61356117621
+63398812488 cockpit reply seq=29 echo=29 verdict=reject_too_old range_x10=3870 sample_age_ms=3185.4 elapsed_ms=2.4 instance_ns=61356117621
+63505352793 cockpit reply seq=30 echo=30 verdict=reject_too_old range_x10=3870 sample_age_ms=3292.0 elapsed_ms=1.7 instance_ns=61356117621
+63611461373 cockpit reply seq=31 echo=31 verdict=reject_too_old range_x10=3870 sample_age_ms=3398.1 elapsed_ms=1.9 instance_ns=61356117621
+63716269979 cockpit reply seq=32 echo=32 verdict=reject_too_old range_x10=3870 sample_age_ms=3502.9 elapsed_ms=1.4 instance_ns=61356117621
+63820817672 cockpit reply seq=33 echo=33 verdict=reject_too_old range_x10=3870 sample_age_ms=3607.5 elapsed_ms=0.9 instance_ns=61356117621
+63926132334 cockpit reply seq=34 echo=34 verdict=reject_too_old range_x10=3870 sample_age_ms=3712.8 elapsed_ms=1.2 instance_ns=61356117621
+64036704244 cockpit reply seq=35 echo=35 verdict=reject_too_old range_x10=3870 sample_age_ms=3823.3 elapsed_ms=3.7 instance_ns=61356117621
+64141721217 cockpit reply seq=36 echo=36 verdict=reject_too_old range_x10=3870 sample_age_ms=3928.4 elapsed_ms=1.7 instance_ns=61356117621
+64246669368 cockpit reply seq=37 echo=37 verdict=reject_too_old range_x10=3870 sample_age_ms=4033.3 elapsed_ms=1.7 instance_ns=61356117621
+64355668018 cockpit reply seq=38 echo=38 verdict=reject_too_old range_x10=3870 sample_age_ms=4142.3 elapsed_ms=2.7 instance_ns=61356117621
+64458086770 cockpit reply seq=39 echo=39 verdict=reject_too_old range_x10=3870 sample_age_ms=4244.7 elapsed_ms=0.7 instance_ns=61356117621
+64563470991 cockpit reply seq=40 echo=40 verdict=reject_too_old range_x10=3870 sample_age_ms=4350.1 elapsed_ms=1.4 instance_ns=61356117621
+64666674080 cockpit reply seq=41 echo=41 verdict=reject_too_old range_x10=3870 sample_age_ms=4453.3 elapsed_ms=0.9 instance_ns=61356117621
+64771473804 cockpit reply seq=42 echo=42 verdict=reject_too_old range_x10=3870 sample_age_ms=4558.1 elapsed_ms=1.3 instance_ns=61356117621
+64876035154 cockpit reply seq=43 echo=43 verdict=reject_too_old range_x10=3870 sample_age_ms=4662.7 elapsed_ms=0.9 instance_ns=61356117621
+64981374200 cockpit reply seq=44 echo=44 verdict=reject_too_old range_x10=3870 sample_age_ms=4768.0 elapsed_ms=1.4 instance_ns=61356117621
+65087677471 cockpit reply seq=45 echo=45 verdict=reject_too_old range_x10=3870 sample_age_ms=4874.3 elapsed_ms=1.5 instance_ns=61356117621
+65192778689 cockpit reply seq=46 echo=46 verdict=reject_too_old range_x10=3870 sample_age_ms=4979.4 elapsed_ms=1.4 instance_ns=61356117621
+65256936577 cockpit summary accepted=10 rejected=35 lost=1 restored=0 available=0 cause=service_gone
